@@ -7,14 +7,14 @@ import { getHome } from '../lib/content';
 import { homeWrapper } from '../lib/islands';
 import { siteLive } from '../lib/site';
 
-const { data: { startseite } } = await getHome();
+const { data: { homepage } } = await getHome();
 ---
 
-<Site title={`Hebammenbegleitung · ${startseite.name}`} description={startseite.einleitung}>
-  <main id="inhalt" tabindex="-1">
-    {!siteLive && <p class="preview-note">Entwurf mit Beispielinhalten</p>}
-    <TinaIsland name="startseite" wrapper={homeWrapper} primary>
-      <HomeContent content={startseite} />
+<Site title={`Time to Grow · ${homepage.name}`} description={homepage.introduction}>
+  <main id="content" tabindex="-1">
+    {!siteLive && <p class="preview-note">Preview with sample content</p>}
+    <TinaIsland name="homepage" wrapper={homeWrapper} primary>
+      <HomeContent content={homepage} />
     </TinaIsland>
     <Contact />
   </main>

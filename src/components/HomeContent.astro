@@ -11,32 +11,32 @@ const { content } = Astro.props;
 
 <section class="hero page-width" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="intro" data-tina-field={tinaField(content, 'region')}>Hebamme in {content.region}</p>
-    <h1 id="hero-title" data-tina-field={tinaField(content, 'titel')}>{content.titel}</h1>
-    <p class="hero-description" data-tina-field={tinaField(content, 'einleitung')}>{content.einleitung}</p>
-    <a class="button" href="#kontakt">Rückruf anfragen <span aria-hidden="true">↗</span></a>
+    <p class="intro" data-tina-field={tinaField(content, 'region')}>Midwife serving {content.region}</p>
+    <h1 id="hero-title" data-tina-field={tinaField(content, 'title')}>{content.title}</h1>
+    <p class="hero-description" data-tina-field={tinaField(content, 'introduction')}>{content.introduction}</p>
+    <a class="button" href="#contact">Request a callback <span aria-hidden="true">↗</span></a>
   </div>
   <div class="hero-image">
-    <img src="/hebammenbegleitung.webp" alt="Gestrickte Babyschuhe auf hellem Leinen" width="880" height="1100" fetchpriority="high" />
+    <img src="/midwifery.webp" alt="Knitted baby booties on light linen" width="880" height="1100" fetchpriority="high" />
   </div>
 </section>
 
-<section id="leistungen" class="services page-width" aria-labelledby="services-title">
-  <h2 id="services-title">Leistungen</h2>
-  <ul class="service-list" data-tina-field={tinaField(content, 'leistungen')}>
-    {(content.leistungen ?? []).map((item) => item && (
+<section id="services" class="services page-width" aria-labelledby="services-title">
+  <h2 id="services-title">Services</h2>
+  <ul class="service-list" data-tina-field={tinaField(content, 'services')}>
+    {(content.services ?? []).map((item) => item && (
       <li>
-        <h3 data-tina-field={tinaField(item, 'titel')}>{item.titel}</h3>
+        <h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3>
         <p data-tina-field={tinaField(item, 'text')}>{item.text}</p>
       </li>
     ))}
   </ul>
 </section>
 
-<section id="ueber-mich" class="about page-width" aria-labelledby="about-title">
+<section id="about" class="about page-width" aria-labelledby="about-title">
   <div>
-    <p class="intro">Über mich</p>
+    <p class="intro">About me</p>
     <h2 id="about-title" data-tina-field={tinaField(content, 'name')}>{content.name}</h2>
   </div>
-  <p class="about-copy" data-tina-field={tinaField(content, 'vorstellung')}>{content.vorstellung}</p>
+  <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
 </section>

@@ -1,28 +1,26 @@
 # time-to-grow
 
-**Copyright © 2026 jsc3r. All rights reserved.** Der Quellcode ist öffentlich einsehbar. Für den eigenen Betrieb, die Weitergabe oder die Veröffentlichung von Änderungen ist eine vorherige Genehmigung erforderlich, soweit das Gesetz oder die GitHub-Nutzungsbedingungen diese Nutzung nicht bereits erlauben. Für Drittanbieterkomponenten gelten deren eigene Lizenzen.
+**Copyright © 2026 jsc3r. All rights reserved.** The source code is available for public viewing. You need prior permission to run your own deployment, redistribute the code, or publish modifications, except where applicable law or GitHub’s terms already allow it. Third-party components are governed by their own licenses.
 
-Astro-Einseiter mit visuellem TinaCMS-Editor und direktem FormPost-Versand. Das Projekt startet als Vorschau mit Beispieltexten, deaktiviertem Formular und `noindex` für die Website. Das Motiv ist ein KI-generiertes Stillleben.
+A one-page Astro site for a midwifery practice, with visual editing in TinaCMS and form submission through FormPost. It starts in preview mode with sample content, a disabled contact form, and a `noindex` directive. The featured still life is AI-generated.
 
-## Lokal öffnen
+## Run locally
 
-Node.js 24 und npm installieren. Im Projektordner ausführen
+Install Node.js 24 and npm. From the project directory, run
 
 ```sh
 npm install
 npm run dev
 ```
 
-- Homepage unter `http://localhost:4321/`.
-- TinaCMS unter `http://localhost:4321/admin/`. Lokal auf **Enter Edit Mode** klicken. Die Startseite öffnet sich im visuellen Editor. Klicks auf markierte Texte öffnen die zugehörigen Felder. Lokales Speichern bearbeitet `src/content/startseite/home.json`.
-- Ein lokaler Produktionsbuild ohne Cloud-Konto ist mit `npm run build:local` möglich. `npm start` startet den dabei gebauten Node-Server. Die Tina-Admin-Oberfläche verwendet bei diesem Build die lokale Tina-API. Zum Bearbeiten daher `npm run dev` verwenden.
+- The homepage is at `http://localhost:4321/`.
+- TinaCMS is at `http://localhost:4321/admin/`. Select **Enter Edit Mode** to open the homepage in the visual editor. Click highlighted text to edit the corresponding field. Saving locally updates `src/content/homepage/home.json`.
+- Run `npm run build:local` to create a production build without a cloud account. Run `npm start` to start the resulting Node server. The admin interface in this build uses the local Tina API. Use `npm run dev` for editing.
 
-## Veröffentlichen
+## Publish
 
-1. Die Beispielinhalte in Tina ersetzen. Fotos können im Projekt unter `public/` ausgetauscht werden. Die echten Angaben in `src/pages/impressum.astro` und die fertigen Datenschutzhinweise in `src/pages/datenschutz.astro` eintragen.
-2. Ein GitHub-Repository anlegen, das Projekt hochladen und mit TinaCloud verbinden. Den Live-Zweig freigeben und der Hebamme Zugang geben. Der Tina-Editor speichert Inhaltsänderungen als Commits. Die generierten Dateien unter `tina/__generated__` und `public/admin` werden beim Build erzeugt.
-3. Das Repository mit Cloudflare Workers Builds verbinden. In den **Build-Variablen** `DEPLOY_ADAPTER=cloudflare`, `PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` und bei Bedarf `GITHUB_BRANCH` setzen. `TINA_TOKEN` als Secret hinterlegen. Build-Befehl `npm run build`, Deploy-Befehl `npm run deploy`. Die Website-Domain als Custom Domain des Workers einrichten. Bei gemeinsamer Domain für Website und E-Mail müssen die Mail-DNS-Einträge erhalten bleiben.
-4. Im FormPost-Konto ein Formular mit der späteren Website-Domain und dem beruflichen Empfängerpostfach anlegen. Dort den Auftragsverarbeitungsvertrag und die angebotenen Datenschutzhinweise prüfen. Das Projekt verwendet die mitgelieferte Bestätigungsseite von FormPost. Die echte Formular-URL im Cloudflare-Build als `FORMPOST_URL` setzen.
-5. Sobald Inhalte, Rechtstexte, Postfach und Verarbeitung geklärt sind, `SITE_LIVE=true` als Build-Variable setzen und neu bereitstellen. Ein Live-Build bricht bei fehlender oder ungültiger FormPost-URL ab. Zuerst im FormPost-Dashboard und dann auf der endgültigen Website mit erfundenen Kontaktdaten testen. Eingang im beruflichen Postfach prüfen. Der Free-Tarif bindet das Formular an die eingestellte Domain und versendet bis zu zehn Benachrichtigungen am Tag.
-
-[TinaCMS auf Cloudflare Workers](https://tina.io/docs/tinacloud/deployment-options/cloudflare-workers) · [FormPost-Anleitung](https://www.formpost.eu/anleitung)
+1. Replace the sample content in TinaCMS. Swap images in `public/` as needed. Add the practice’s details to `src/pages/legal-notice.astro` and the final privacy notice to `src/pages/privacy.astro`.
+2. Connect your GitHub repository to TinaCloud. Enable the production branch and give the midwife access. The Tina editor saves content changes as commits. The build generates the files in `tina/__generated__` and `public/admin`.
+3. Connect the repository to Cloudflare Workers Builds. Set `DEPLOY_ADAPTER=cloudflare`, `PUBLIC_TINA_CLIENT_ID`, and `GITHUB_BRANCH` if needed. Store `TINA_TOKEN` as a build secret. Use `npm run build` as the build command and `npm run deploy` as the deploy command. Set up the website domain as a Worker custom domain. If the website and email share a domain, keep the existing mail DNS records.
+4. In FormPost, create a form for the website’s domain and the practice’s inbox. Review the data processing agreement and privacy information. The site uses FormPost’s default confirmation page. Set the form URL as `FORMPOST_URL` in the Cloudflare build environment.
+5. When the content, legal pages, inbox, and data processing arrangements are ready, set the `SITE_LIVE=true` build variable and redeploy. A live build fails if the FormPost URL is missing or invalid. Test with fictional contact details in FormPost first, then on the live site. Confirm the notification arrives in the practice’s inbox. The free plan ties the form to the configured domain and sends up to ten notifications per day.

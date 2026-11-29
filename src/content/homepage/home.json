@@ -1,0 +1,21 @@
+{
+  "name": "First name Last name",
+  "region": "[Town and surrounding area]",
+  "title": "By your side, for you and your baby.",
+  "introduction": "Personal support through pregnancy and the early days with your baby.",
+  "about": "As your midwife, I support you and your family through this time. During visits, I make room for your questions and focus on what you need that day.",
+  "services": [
+    {
+      "title": "Pregnancy",
+      "text": "Space for your questions and support as you prepare for birth."
+    },
+    {
+      "title": "Postpartum care",
+      "text": "Home visits and practical support as you settle into life with your baby."
+    },
+    {
+      "title": "Breastfeeding and infant feeding",
+      "text": "Guidance on breastfeeding and feeding your baby."
+    }
+  ]
+}

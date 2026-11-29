@@ -8,29 +8,29 @@ export default defineConfig({
   schema: {
     collections: [
       {
-        name: 'startseite',
-        label: 'Startseite',
-        path: 'src/content/startseite',
+        name: 'homepage',
+        label: 'Home page',
+        path: 'src/content/homepage',
         format: 'json',
         ui: {
           allowedActions: { create: false, delete: false },
           router: () => '/',
         },
         fields: [
-          { type: 'string', name: 'name', label: 'Name der Hebamme', isTitle: true, required: true },
-          { type: 'string', name: 'region', label: 'Ort und Einzugsgebiet', required: true },
-          { type: 'string', name: 'titel', label: 'Überschrift', required: true },
-          { type: 'string', name: 'einleitung', label: 'Einleitung', ui: { component: 'textarea' }, required: true },
-          { type: 'string', name: 'vorstellung', label: 'Über mich', ui: { component: 'textarea' }, required: true },
+          { type: 'string', name: 'name', label: 'Midwife’s name', isTitle: true, required: true },
+          { type: 'string', name: 'region', label: 'Town and service area', required: true },
+          { type: 'string', name: 'title', label: 'Headline', required: true },
+          { type: 'string', name: 'introduction', label: 'Introduction', ui: { component: 'textarea' }, required: true },
+          { type: 'string', name: 'about', label: 'About me', ui: { component: 'textarea' }, required: true },
           {
             type: 'object',
-            name: 'leistungen',
-            label: 'Leistungen',
+            name: 'services',
+            label: 'Services',
             list: true,
-            ui: { itemProps: (item) => ({ label: item?.titel || 'Leistung' }) },
+            ui: { itemProps: (item) => ({ label: item?.title || 'Service' }) },
             fields: [
-              { type: 'string', name: 'titel', label: 'Titel', required: true },
-              { type: 'string', name: 'text', label: 'Beschreibung', ui: { component: 'textarea' }, required: true },
+              { type: 'string', name: 'title', label: 'Title', required: true },
+              { type: 'string', name: 'text', label: 'Description', ui: { component: 'textarea' }, required: true },
             ],
           },
         ],
