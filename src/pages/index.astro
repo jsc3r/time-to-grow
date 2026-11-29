@@ -1,0 +1,21 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Site from '../layouts/Site.astro';
+import HomeContent from '../components/HomeContent.astro';
+import Contact from '../components/Contact.astro';
+import { getHome } from '../lib/content';
+import { homeWrapper } from '../lib/islands';
+import { siteLive } from '../lib/site';
+
+const { data: { startseite } } = await getHome();
+---
+
+<Site title={`Hebammenbegleitung · ${startseite.name}`} description={startseite.einleitung}>
+  <main id="inhalt" tabindex="-1">
+    {!siteLive && <p class="preview-note">Entwurf mit Beispielinhalten</p>}
+    <TinaIsland name="startseite" wrapper={homeWrapper} primary>
+      <HomeContent content={startseite} />
+    </TinaIsland>
+    <Contact />
+  </main>
+</Site>

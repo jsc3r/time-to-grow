@@ -1,0 +1,29 @@
+---
+import { formAction } from '../lib/site';
+---
+
+<section id="kontakt" class="contact page-width" aria-labelledby="contact-title">
+  <div class="contact-inner">
+    <div>
+      <p class="intro">Kontakt</p>
+      <h2 id="contact-title">Rückruf anfragen</h2>
+      <p>Hinterlass mir deinen Namen und deine Telefonnummer. Ich melde mich bei dir, damit wir deine Fragen in Ruhe besprechen können.</p>
+    </div>
+    <form class="contact-form" action={formAction} method="post" aria-describedby="form-hint">
+      <fieldset disabled={!formAction}>
+        <div class="form-field">
+          <label for="contact-name">Dein Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+        </div>
+        <div class="form-field">
+          <label for="contact-phone">Telefonnummer</label>
+          <input id="contact-phone" name="telefon" type="tel" autocomplete="tel" required maxlength="40" />
+        </div>
+        <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" />
+        <p id="form-hint" class="form-hint">Informationen zur Verarbeitung deiner Daten findest du unter <a href="/datenschutz/">Datenschutz</a>.</p>
+        <button class="button" type="submit">Rückruf anfragen <span aria-hidden="true">↗</span></button>
+      </fieldset>
+      {!formAction && <p class="form-status">Vorschau · Das Kontaktformular ist noch deaktiviert.</p>}
+    </form>
+  </div>
+</section>
