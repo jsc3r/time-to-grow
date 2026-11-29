@@ -6,3 +6,4 @@ dist/
 !.env.example
 tina/__generated__/
 public/admin/
+.idea/
