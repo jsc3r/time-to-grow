@@ -1,0 +1,47 @@
+--- a/dist/index.js	
++++ b/dist/index.js	
+@@ -2422,10 +2422,10 @@
+   var _a, _b, _c, _d;
+   const errors = zodError.flatten((issue) => {
+     const moreInfo = [];
+     if (issue.code === "invalid_union") {
+-      issue.unionErrors.map((unionError) => {
+-        moreInfo.push(parseZodError({ zodError: unionError }));
++      issue.errors.forEach((issues) => {
++        moreInfo.push(parseZodError({ zodError: new ZodError(issues) }));
+       });
+     }
+     const errorMessage = `${issue == null ? void 0 : issue.message}
+ Additional information: 
+@@ -2553,9 +2553,9 @@
+   type: z.literal("image", {
+     invalid_type_error: typeTypeError,
+     required_error: typeRequiredError
+   }),
+-  uploadDir: z.function().args(z.any()).returns(z.string()).optional(),
++  uploadDir: z.custom((value) => typeof value === "function").transform((fn) => z.function({ input: [z.any()], output: z.string() }).implement(fn)).optional(),
+   accept: z.union([MediaAcceptValue, z.array(MediaAcceptValue)]).optional()
+ });
+ const DateTimeField = TinaScalerBase.extend({
+   type: z.literal("datetime", {
+@@ -2759,18 +2759,18 @@
+ const tinaConfigZod = z$1.object({
+   client: z$1.object({ referenceDepth: z$1.number().optional() }).optional(),
+   media: z$1.object({
+     tina: tinaConfigKey,
+-    loadCustomStore: z$1.function().optional()
++    loadCustomStore: z$1.custom((value) => typeof value === "function").optional()
+   }).optional(),
+   search: z$1.object({
+     tina: tinaSearchKey,
+     searchClient: z$1.any().optional(),
+     indexBatchSize: z$1.number().gte(1).optional(),
+     maxSearchIndexFieldLength: z$1.number().gte(1).optional()
+   }).optional(),
+   ui: z$1.object({
+-    previewUrl: z$1.function().optional(),
++    previewUrl: z$1.custom((value) => typeof value === "function").optional(),
+     optOutOfUpdateCheck: z$1.boolean().optional(),
+     regexValidation: z$1.object({
+       folderNameRegex: z$1.string().refine(
+         (val) => {

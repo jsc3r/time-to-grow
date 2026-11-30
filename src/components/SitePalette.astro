@@ -1,0 +1,27 @@
+---
+import type { HomeContent } from '../lib/content';
+
+interface Props {
+  palette: HomeContent['palette'];
+}
+
+const { palette } = Astro.props;
+const colors = {
+  '--palette-primary': palette?.primary,
+  '--palette-secondary': palette?.secondary,
+  '--palette-accent': palette?.accent,
+  '--palette-background': palette?.background,
+  '--palette-text': palette?.text,
+  '--palette-muted-text': palette?.mutedText,
+  '--palette-button-text': palette?.buttonText,
+  '--palette-border': palette?.border,
+  '--palette-control-border': palette?.controlBorder,
+};
+
+const declarations = Object.entries(colors)
+  .filter(([, value]) => value && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value))
+  .map(([property, value]) => `${property}:${value}`)
+  .join(';');
+---
+
+{declarations && <style is:inline set:html={`:root{${declarations}}`} />}

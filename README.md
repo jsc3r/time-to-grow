@@ -6,16 +6,16 @@ A one-page Astro site for a midwifery practice, with visual editing in TinaCMS a
 
 ## Run locally
 
-Install Node.js 24 and npm. From the project directory, run
+Install Node.js 24.15 or later in the 24.x line and npm 12.2.3. This npm version applies the TinaCMS compatibility patches for Zod 4. From the project directory, run
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
 - The homepage is at `http://localhost:4321/`.
 - TinaCMS is at `http://localhost:4321/admin/`. Select **Enter Edit Mode** to open the homepage in the visual editor. Click highlighted text to edit the corresponding field. Saving locally updates `src/content/homepage/home.json`.
-- Run `npm run build:local` to create a production build without a cloud account. Run `npm start` to start the resulting Node server. The admin interface in this build uses the local Tina API. Use `npm run dev` for editing.
+- Run `npm run build:local` to build from local content. Run `npm start` to preview the built site. For editing, use `npm run dev` and open the local TinaCMS admin, which requires no TinaCloud account.
 
 ## Publish
 

@@ -2,14 +2,17 @@
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/site.css';
+import SitePalette from '../components/SitePalette.astro';
+import type { HomeContent } from '../lib/content';
 import { siteLive } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
+  palette?: HomeContent['palette'];
 }
 
-const { title, description } = Astro.props;
+const { title, description, palette } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,6 +24,7 @@ const { title, description } = Astro.props;
     {!siteLive && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <SitePalette palette={palette} />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>

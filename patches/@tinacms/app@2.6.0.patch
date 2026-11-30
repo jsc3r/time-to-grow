@@ -1,0 +1,26 @@
+--- a/src/lib/graphql-reducer.ts	
++++ b/src/lib/graphql-reducer.ts	
+@@ -57,9 +57,9 @@
+   }),
+ });
+ 
+ const documentSchema: z.ZodType<ResolvedDocument> = z.object({
+-  _internalValues: z.record(z.unknown()),
++  _internalValues: z.record(z.string(), z.unknown()),
+   _internalSys: sysSchema,
+ });
+ 
+ const astNode = schemaJson as G.DocumentNode;
+@@ -611,10 +611,10 @@
+       if (event.data.type === 'open') {
+         const payloadSchema = z.object({
+           id: z.string(),
+           query: z.string(),
+-          variables: z.record(z.unknown()),
+-          data: z.record(z.unknown()),
++          variables: z.record(z.string(), z.unknown()),
++          data: z.record(z.string(), z.unknown()),
+         });
+         const payload = payloadSchema.parse(event.data);
+         setPayloads((payloads) => [
+           ...payloads.filter(({ id }) => id !== payload.id),

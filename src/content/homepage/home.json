@@ -3,7 +3,11 @@
   "region": "[Town and surrounding area]",
   "title": "By your side, for you and your baby.",
   "introduction": "Personal support through pregnancy and the early days with your baby.",
+  "servicesTitle": "Services",
+  "aboutLabel": "About me",
   "about": "As your midwife, I support you and your family through this time. During visits, I make room for your questions and focus on what you need that day.",
+  "contactLabel": "Contact",
+  "contactTitle": "Request a callback",
   "services": [
     {
       "title": "Pregnancy",
@@ -17,5 +21,16 @@
       "title": "Breastfeeding and infant feeding",
       "text": "Guidance on breastfeeding and feeding your baby."
     }
-  ]
+  ],
+  "palette": {
+    "primary": "#304b3c",
+    "secondary": "#e8eee3",
+    "accent": "#a14d28",
+    "background": "#faf7f0",
+    "text": "#24362a",
+    "mutedText": "#526453",
+    "buttonText": "#ffffff",
+    "border": "#d3dacf",
+    "controlBorder": "#9dad9b"
+  }
 }

@@ -1,12 +1,20 @@
 ---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { HomeContent } from '../lib/content';
 import { formAction } from '../lib/site';
+
+interface Props {
+  content: HomeContent;
+}
+
+const { content } = Astro.props;
 ---
 
 <section id="contact" class="contact page-width" aria-labelledby="contact-title">
   <div class="contact-inner">
     <div>
-      <p class="intro">Contact</p>
-      <h2 id="contact-title">Request a callback</h2>
+      <p class="intro" data-tina-field={tinaField(content, 'contactLabel')}>{content.contactLabel?.trim() || 'Contact'}</p>
+      <h2 id="contact-title" data-tina-field={tinaField(content, 'contactTitle')}>{content.contactTitle?.trim() || 'Request a callback'}</h2>
       <p>Leave your name and phone number, and I’ll call you back so we can talk through your questions.</p>
     </div>
     <form class="contact-form" action={formAction} method="post" aria-describedby="form-hint">

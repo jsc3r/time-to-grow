@@ -1,8 +1,11 @@
 ---
 import Site from '../layouts/Site.astro';
+import { getHome } from '../lib/content';
+
+const { data: { homepage } } = await getHome();
 ---
 
-<Site title="Legal notice · Time to Grow" description="Legal notice for the midwifery website">
+<Site title="Legal notice · Time to Grow" description="Legal notice for the midwifery website" palette={homepage.palette}>
   <main id="content" class="page-width legal" tabindex="-1">
     <h1>Legal notice</h1>
     <p>These details will be added before launch.</p>

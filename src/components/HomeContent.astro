@@ -1,6 +1,8 @@
 ---
 import { tinaField } from '@tinacms/astro/tina-field';
 import type { HomeContent } from '../lib/content';
+import Contact from './Contact.astro';
+import SitePalette from './SitePalette.astro';
 
 interface Props {
   content: HomeContent;
@@ -8,6 +10,8 @@ interface Props {
 
 const { content } = Astro.props;
 ---
+
+<SitePalette palette={content.palette} />
 
 <section class="hero page-width" aria-labelledby="hero-title">
   <div class="hero-copy">
@@ -22,7 +26,7 @@ const { content } = Astro.props;
 </section>
 
 <section id="services" class="services page-width" aria-labelledby="services-title">
-  <h2 id="services-title">Services</h2>
+  <h2 id="services-title" data-tina-field={tinaField(content, 'servicesTitle')}>{content.servicesTitle?.trim() || 'Services'}</h2>
   <ul class="service-list" data-tina-field={tinaField(content, 'services')}>
     {(content.services ?? []).map((item) => item && (
       <li>
@@ -35,8 +39,10 @@ const { content } = Astro.props;
 
 <section id="about" class="about page-width" aria-labelledby="about-title">
   <div>
-    <p class="intro">About me</p>
-    <h2 id="about-title" data-tina-field={tinaField(content, 'name')}>{content.name}</h2>
+    <p class="intro" data-tina-field={tinaField(content, 'aboutLabel')}>{content.aboutLabel?.trim() || 'About me'}</p>
+    <h2 id="about-title" data-tina-field={tinaField(content, 'aboutTitle')}>{content.aboutTitle?.trim() || content.name}</h2>
   </div>
   <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
 </section>
+
+<Contact content={content} />
