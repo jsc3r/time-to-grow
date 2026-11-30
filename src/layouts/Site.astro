@@ -11,12 +11,11 @@ import { siteLive } from '../lib/site';
 interface Props {
   title: string;
   description: string;
-  logo?: HomeContent['logo'];
-  palette?: HomeContent['palette'];
+  content: HomeContent;
 }
 
-const { title, description, logo, palette } = Astro.props;
-const favicon = logoSource(logo);
+const { title, description, content } = Astro.props;
+const favicon = logoSource(content.logo);
 ---
 
 <!doctype html>
@@ -28,11 +27,11 @@ const favicon = logoSource(logo);
     {!siteLive && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <link rel="icon" href={favicon} />
-    <SitePalette palette={palette} />
+    {!Astro.slots.has('body') && <SitePalette palette={content.palette} />}
   </head>
   <body>
     <slot name="body">
-      <SiteBody logo={favicon}>
+      <SiteBody content={content} logo={favicon}>
         <slot />
       </SiteBody>
     </slot>

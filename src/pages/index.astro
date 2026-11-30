@@ -14,7 +14,7 @@ if (siteLive && !contactEmail(homepage.contactDetails?.email)) {
 }
 ---
 
-<Site title={`Time to Grow · ${homepage.name}`} description={homepage.introduction} logo={homepage.logo}>
+<Site title={`Time to Grow · ${homepage.name}`} description={homepage.introduction} content={homepage}>
   <TinaIsland slot="body" name="homepage" wrapper={homeWrapper} primary>
     <HomeContent content={homepage} />
   </TinaIsland>

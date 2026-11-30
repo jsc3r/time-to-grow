@@ -7,3 +7,9 @@ export const getHome = () =>
   });
 
 export type HomeContent = Awaited<ReturnType<typeof getHome>>['data']['homepage'];
+
+export const sectionHeadings = (content: HomeContent) => ({
+  services: content.servicesTitle?.trim() || 'Services',
+  about: content.aboutTitle?.trim() || content.name,
+  contact: content.contactTitle?.trim() || 'Get in touch',
+});

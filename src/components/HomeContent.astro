@@ -1,6 +1,6 @@
 ---
 import { tinaField } from '@tinacms/astro/tina-field';
-import type { HomeContent } from '../lib/content';
+import { sectionHeadings, type HomeContent } from '../lib/content';
 import { imageSource, logoSource } from '../lib/media';
 import { siteLive } from '../lib/site';
 import Contact from './Contact.astro';
@@ -12,13 +12,14 @@ interface Props {
 }
 
 const { content } = Astro.props;
+const headings = sectionHeadings(content);
 const heroImage = imageSource(content.heroImage, '');
 const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby booties on light linen';
 ---
 
 <SitePalette palette={content.palette} />
 
-<SiteBody logo={logoSource(content.logo)} logoField={tinaField(content, 'logo')}>
+<SiteBody content={content} logo={logoSource(content.logo)}>
   <main id="content" tabindex="-1">
     {!siteLive && <p class="preview-note">Preview with sample content</p>}
 
@@ -42,7 +43,7 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby b
     </section>
 
     <section id="services" class="services page-width" aria-labelledby="services-title">
-      <h2 id="services-title" data-tina-field={tinaField(content, 'servicesTitle')}>{content.servicesTitle?.trim() || 'Services'}</h2>
+      <h2 id="services-title" data-tina-field={tinaField(content, 'servicesTitle')}>{headings.services}</h2>
       <ul class="service-list" data-tina-field={tinaField(content, 'services')}>
         {(content.services ?? []).map((item) => item && (
           <li>
@@ -56,7 +57,7 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby b
     <section id="about" class="about page-width" aria-labelledby="about-title">
       <div>
         <p class="intro" data-tina-field={tinaField(content, 'aboutLabel')}>{content.aboutLabel?.trim() || 'About me'}</p>
-        <h2 id="about-title" data-tina-field={tinaField(content, 'aboutTitle')}>{content.aboutTitle?.trim() || content.name}</h2>
+        <h2 id="about-title" data-tina-field={tinaField(content, 'aboutTitle')}>{headings.about}</h2>
       </div>
       <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
     </section>

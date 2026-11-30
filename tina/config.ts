@@ -88,6 +88,22 @@ export default defineConfig({
               { type: 'string', name: 'phoneLinkLabel', label: 'Call link text' },
               { type: 'string', name: 'whatsAppLinkLabel', label: 'WhatsApp link text' },
               { type: 'string', name: 'submitLabel', label: 'Send button text' },
+              {
+                type: 'string',
+                name: 'privacyHint',
+                label: 'Privacy hint',
+                description: 'Put the words you want to link to the privacy page in square brackets, for example [privacy notice].',
+                ui: { component: 'textarea' },
+              },
+            ],
+          },
+          {
+            type: 'object',
+            name: 'footerLinks',
+            label: 'Footer link text',
+            fields: [
+              { type: 'string', name: 'legalNotice', label: 'Legal notice link text' },
+              { type: 'string', name: 'privacy', label: 'Privacy link text' },
             ],
           },
           {

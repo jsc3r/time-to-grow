@@ -1,10 +1,16 @@
 ---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { sectionHeadings, type HomeContent } from '../lib/content';
+
 interface Props {
+  content: HomeContent;
   logo: string;
-  logoField?: string;
 }
 
-const { logo, logoField } = Astro.props;
+const { content, logo } = Astro.props;
+const headings = sectionHeadings(content);
+const logoField = tinaField(content, 'logo');
+const footerLinks = content.footerLinks;
 ---
 
 <a class="skip-link" href="#content">Skip to content</a>
@@ -15,9 +21,9 @@ const { logo, logoField } = Astro.props;
       <span>Time to Grow</span>
     </a>
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="/#services">Services</a>
-      <a href="/#about">About me</a>
-      <a class="nav-contact" href="/#contact">Contact</a>
+      <a href="/#services">{headings.services}</a>
+      <a href="/#about">{headings.about}</a>
+      <a class="nav-contact" href="/#contact">{headings.contact}</a>
     </nav>
   </div>
 </header>
@@ -29,8 +35,12 @@ const { logo, logoField } = Astro.props;
       <span>Time to Grow</span>
     </a>
     <nav aria-label="Legal information">
-      <a href="/legal-notice/">Legal notice</a>
-      <a href="/privacy/">Privacy</a>
+      <a href="/legal-notice/" data-tina-field={footerLinks ? tinaField(footerLinks, 'legalNotice') : tinaField(content, 'footerLinks')}>
+        {footerLinks?.legalNotice?.trim() || 'Legal notice'}
+      </a>
+      <a href="/privacy/" data-tina-field={footerLinks ? tinaField(footerLinks, 'privacy') : tinaField(content, 'footerLinks')}>
+        {footerLinks?.privacy?.trim() || 'Privacy'}
+      </a>
     </nav>
   </div>
 </footer>
