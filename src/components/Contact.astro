@@ -27,16 +27,31 @@ const whatsApp = details?.showWhatsApp ? internationalNumber(details.whatsApp) :
       <ul class="contact-links" aria-label="Other ways to get in touch">
         <li>
           <a href={`mailto:${encodeURIComponent(email).replace('%40', '@')}`} data-tina-field={textField('emailLinkLabel')}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
             {text?.emailLinkLabel?.trim() || 'Write an email'}
           </a>
         </li>
-        {phone && (
-          <li><a href={`tel:${phone}`} data-tina-field={textField('phoneLinkLabel')}>{text?.phoneLinkLabel?.trim() || 'Call'}</a></li>
-        )}
         {whatsApp && (
           <li>
             <a href={`https://wa.me/${whatsApp.slice(1)}`} data-tina-field={textField('whatsAppLinkLabel')}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6l-4.3 1.3 1.2-4.1a8.6 8.6 0 1 1 15.8-4.8Z" />
+                <path fill="currentColor" stroke="none" d="M9.3 8.1c.3-.2.5 0 .6.2l.8 1.7c.1.3 0 .4-.2.6l-.6.7a6.6 6.6 0 0 0 2.8 2.7l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.2.5-.2 1-1 1.6-2 1.6-2.1-.1-5.8-3.1-6-5.7-.1-.9.4-1.8 1.4-2.2Z" />
+              </svg>
               {text?.whatsAppLinkLabel?.trim() || 'WhatsApp'}
+            </a>
+          </li>
+        )}
+        {phone && (
+          <li>
+            <a href={`tel:${phone}`} data-tina-field={textField('phoneLinkLabel')}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.7 4H5.6A1.6 1.6 0 0 0 4 5.7 16 16 0 0 0 18.3 20a1.6 1.6 0 0 0 1.7-1.6v-2.1a1 1 0 0 0-.8-1l-2.7-.7a1 1 0 0 0-1 .3l-1.4 1.4a12 12 0 0 1-6.4-6.4l1.4-1.4a1 1 0 0 0 .3-1l-.7-2.7a1 1 0 0 0-1-.8Z" />
+              </svg>
+              {text?.phoneLinkLabel?.trim() || 'Call'}
             </a>
           </li>
         )}
