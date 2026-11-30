@@ -1,0 +1,36 @@
+---
+interface Props {
+  logo: string;
+  logoField?: string;
+}
+
+const { logo, logoField } = Astro.props;
+---
+
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="page-width header-inner">
+    <a class="brand" href="/" aria-label="Time to Grow – Home">
+      <img class="brand-mark" src={logo} alt="" width="32" height="32" data-tina-field={logoField} />
+      <span>Time to Grow</span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="/#services">Services</a>
+      <a href="/#about">About me</a>
+      <a class="nav-contact" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<slot />
+<footer class="site-footer">
+  <div class="page-width footer-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src={logo} alt="" width="32" height="32" data-tina-field={logoField} />
+      <span>Time to Grow</span>
+    </a>
+    <nav aria-label="Legal information">
+      <a href="/legal-notice/">Legal notice</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>

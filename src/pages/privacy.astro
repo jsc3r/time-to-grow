@@ -5,7 +5,7 @@ import { getHome } from '../lib/content';
 const { data: { homepage } } = await getHome();
 ---
 
-<Site title="Privacy · Time to Grow" description="Privacy notice for the midwifery website" palette={homepage.palette}>
+<Site title="Privacy · Time to Grow" description="Privacy notice for the midwifery website" logo={homepage.logo} palette={homepage.palette}>
   <main id="content" class="page-width legal" tabindex="-1">
     <h1>Privacy</h1>
     <p>The full privacy notice will be added before launch.</p>

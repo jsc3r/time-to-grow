@@ -4,16 +4,12 @@ import Site from '../layouts/Site.astro';
 import HomeContent from '../components/HomeContent.astro';
 import { getHome } from '../lib/content';
 import { homeWrapper } from '../lib/islands';
-import { siteLive } from '../lib/site';
 
 const { data: { homepage } } = await getHome();
 ---
 
-<Site title={`Time to Grow · ${homepage.name}`} description={homepage.introduction}>
-  <main id="content" tabindex="-1">
-    {!siteLive && <p class="preview-note">Preview with sample content</p>}
-    <TinaIsland name="homepage" wrapper={homeWrapper} primary>
-      <HomeContent content={homepage} />
-    </TinaIsland>
-  </main>
+<Site title={`Time to Grow · ${homepage.name}`} description={homepage.introduction} logo={homepage.logo}>
+  <TinaIsland slot="body" name="homepage" wrapper={homeWrapper} primary>
+    <HomeContent content={homepage} />
+  </TinaIsland>
 </Site>

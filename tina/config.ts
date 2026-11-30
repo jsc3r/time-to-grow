@@ -5,6 +5,7 @@ export default defineConfig({
   clientId: process.env.PUBLIC_TINA_CLIENT_ID,
   token: process.env.TINA_TOKEN,
   build: { outputFolder: 'admin', publicFolder: 'public' },
+  media: { tina: { publicFolder: 'public', mediaRoot: 'media' } },
   schema: {
     collections: [
       {
@@ -21,6 +22,21 @@ export default defineConfig({
           { type: 'string', name: 'region', label: 'Town and service area', required: true },
           { type: 'string', name: 'title', label: 'Headline', required: true },
           { type: 'string', name: 'introduction', label: 'Introduction', ui: { component: 'textarea' }, required: true },
+          {
+            type: 'image',
+            name: 'logo',
+            label: 'Site logo and favicon',
+            accept: ['svg', 'png', 'webp', 'ico'],
+            description: 'Choose a square image for the header, footer, and browser tab. Leave blank to use the eucalyptus logo.',
+          },
+          {
+            type: 'image',
+            name: 'heroImage',
+            label: 'Hero image',
+            accept: 'image',
+            description: 'Leave blank to use the default photo.',
+          },
+          { type: 'string', name: 'heroImageAlt', label: 'Hero image alt text', description: 'Briefly describe the selected image for screen reader users.' },
           { type: 'string', name: 'servicesTitle', label: 'Services heading' },
           { type: 'string', name: 'aboutLabel', label: 'About section label' },
           { type: 'string', name: 'aboutTitle', label: 'About heading', description: 'Defaults to the midwife’s name.' },

@@ -14,12 +14,12 @@ npm run dev
 ```
 
 - The homepage is at `http://localhost:4321/`.
-- TinaCMS is at `http://localhost:4321/admin/`. Select **Enter Edit Mode** to open the homepage in the visual editor. Click highlighted text to edit the corresponding field. Saving locally updates `src/content/homepage/home.json`.
+- TinaCMS is at `http://localhost:4321/admin/`. Select **Enter Edit Mode** to open the homepage in the visual editor. Click highlighted content to edit its field. Use **Site logo and favicon** and **Hero image** to select or upload images, and set **Hero image alt text** for the selected photo. Local uploads go to `public/media/`, and saving the document updates `src/content/homepage/home.json`.
 - Run `npm run build:local` to build from local content. Run `npm start` to preview the built site. For editing, use `npm run dev` and open the local TinaCMS admin, which requires no TinaCloud account.
 
 ## Publish
 
-1. Replace the sample content in TinaCMS. Swap images in `public/` as needed. Add the practice’s details to `src/pages/legal-notice.astro` and the final privacy notice to `src/pages/privacy.astro`.
+1. Replace the sample content and images in TinaCMS. Add the practice’s details to `src/pages/legal-notice.astro` and the final privacy notice to `src/pages/privacy.astro`.
 2. Connect your GitHub repository to TinaCloud. Enable the production branch and give the midwife access. The Tina editor saves content changes as commits. The build generates the files in `tina/__generated__` and `public/admin`.
 3. Connect the repository to Cloudflare Workers Builds. Set `DEPLOY_ADAPTER=cloudflare`, `PUBLIC_TINA_CLIENT_ID`, and `GITHUB_BRANCH` if needed. Store `TINA_TOKEN` as a build secret. Use `npm run build` as the build command and `npm run deploy` as the deploy command. Set up the website domain as a Worker custom domain. If the website and email share a domain, keep the existing mail DNS records.
 4. In FormPost, create a form for the website’s domain and the practice’s inbox. Review the data processing agreement and privacy information. The site uses FormPost’s default confirmation page. Set the form URL as `FORMPOST_URL` in the Cloudflare build environment.

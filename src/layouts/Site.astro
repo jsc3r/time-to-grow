@@ -2,18 +2,21 @@
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/site.css';
-import favicon from '../assets/favicon.svg?url&no-inline';
+import SiteBody from '../components/SiteBody.astro';
 import SitePalette from '../components/SitePalette.astro';
 import type { HomeContent } from '../lib/content';
+import { logoSource } from '../lib/media';
 import { siteLive } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
+  logo?: HomeContent['logo'];
   palette?: HomeContent['palette'];
 }
 
-const { title, description, palette } = Astro.props;
+const { title, description, logo, palette } = Astro.props;
+const favicon = logoSource(logo);
 ---
 
 <!doctype html>
@@ -24,36 +27,27 @@ const { title, description, palette } = Astro.props;
     <meta name="description" content={description} />
     {!siteLive && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
-    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="icon" href={favicon} />
     <SitePalette palette={palette} />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header">
-      <div class="page-width header-inner">
-        <a class="brand" href="/" aria-label="Time to Grow – Home">
-          <img class="brand-mark" src={favicon} alt="" width="32" height="32" />
-          <span>Time to Grow</span>
-        </a>
-        <nav class="header-nav" aria-label="Main navigation">
-          <a href="/#services">Services</a>
-          <a href="/#about">About me</a>
-          <a class="nav-contact" href="/#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
-    <slot />
-    <footer class="site-footer">
-      <div class="page-width footer-inner">
-        <a class="brand" href="/">
-          <img class="brand-mark" src={favicon} alt="" width="32" height="32" />
-          <span>Time to Grow</span>
-        </a>
-        <nav aria-label="Legal information">
-          <a href="/legal-notice/">Legal notice</a>
-          <a href="/privacy/">Privacy</a>
-        </nav>
-      </div>
-    </footer>
+    <slot name="body">
+      <SiteBody logo={favicon}>
+        <slot />
+      </SiteBody>
+    </slot>
+    <script>
+      if (window.self !== window.top) {
+        const preview = document.querySelector('[data-tina-island="/tina-island/homepage"]');
+        const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+        if (preview && favicon) {
+          // Tina replaces the preview body while the document head stays in place.
+          new MutationObserver(() => {
+            const logo = preview.querySelector<HTMLImageElement>('.site-header .brand-mark');
+            if (logo && favicon.href !== logo.src) favicon.href = logo.src;
+          }).observe(preview, { childList: true });
+        }
+      }
+    </script>
   </body>
 </html>

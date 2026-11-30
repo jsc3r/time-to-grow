@@ -1,7 +1,10 @@
 ---
 import { tinaField } from '@tinacms/astro/tina-field';
 import type { HomeContent } from '../lib/content';
+import { imageSource, logoSource } from '../lib/media';
+import { siteLive } from '../lib/site';
 import Contact from './Contact.astro';
+import SiteBody from './SiteBody.astro';
 import SitePalette from './SitePalette.astro';
 
 interface Props {
@@ -9,40 +12,55 @@ interface Props {
 }
 
 const { content } = Astro.props;
+const heroImage = imageSource(content.heroImage, '');
+const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby booties on light linen';
 ---
 
 <SitePalette palette={content.palette} />
 
-<section class="hero page-width" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="intro" data-tina-field={tinaField(content, 'region')}>Midwife serving {content.region}</p>
-    <h1 id="hero-title" data-tina-field={tinaField(content, 'title')}>{content.title}</h1>
-    <p class="hero-description" data-tina-field={tinaField(content, 'introduction')}>{content.introduction}</p>
-    <a class="button" href="#contact">Request a callback <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="hero-image">
-    <img src="/midwifery.webp" alt="Knitted baby booties on light linen" width="880" height="1100" fetchpriority="high" />
-  </div>
-</section>
+<SiteBody logo={logoSource(content.logo)} logoField={tinaField(content, 'logo')}>
+  <main id="content" tabindex="-1">
+    {!siteLive && <p class="preview-note">Preview with sample content</p>}
 
-<section id="services" class="services page-width" aria-labelledby="services-title">
-  <h2 id="services-title" data-tina-field={tinaField(content, 'servicesTitle')}>{content.servicesTitle?.trim() || 'Services'}</h2>
-  <ul class="service-list" data-tina-field={tinaField(content, 'services')}>
-    {(content.services ?? []).map((item) => item && (
-      <li>
-        <h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3>
-        <p data-tina-field={tinaField(item, 'text')}>{item.text}</p>
-      </li>
-    ))}
-  </ul>
-</section>
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="intro" data-tina-field={tinaField(content, 'region')}>Midwife serving {content.region}</p>
+        <h1 id="hero-title" data-tina-field={tinaField(content, 'title')}>{content.title}</h1>
+        <p class="hero-description" data-tina-field={tinaField(content, 'introduction')}>{content.introduction}</p>
+        <a class="button" href="#contact">Request a callback <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-image">
+        <img
+          src={heroImage || '/midwifery.webp'}
+          alt={heroAlt}
+          width="880"
+          height="1100"
+          fetchpriority="high"
+          data-tina-field={tinaField(content, 'heroImage')}
+        />
+      </div>
+    </section>
 
-<section id="about" class="about page-width" aria-labelledby="about-title">
-  <div>
-    <p class="intro" data-tina-field={tinaField(content, 'aboutLabel')}>{content.aboutLabel?.trim() || 'About me'}</p>
-    <h2 id="about-title" data-tina-field={tinaField(content, 'aboutTitle')}>{content.aboutTitle?.trim() || content.name}</h2>
-  </div>
-  <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
-</section>
+    <section id="services" class="services page-width" aria-labelledby="services-title">
+      <h2 id="services-title" data-tina-field={tinaField(content, 'servicesTitle')}>{content.servicesTitle?.trim() || 'Services'}</h2>
+      <ul class="service-list" data-tina-field={tinaField(content, 'services')}>
+        {(content.services ?? []).map((item) => item && (
+          <li>
+            <h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3>
+            <p data-tina-field={tinaField(item, 'text')}>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-<Contact content={content} />
+    <section id="about" class="about page-width" aria-labelledby="about-title">
+      <div>
+        <p class="intro" data-tina-field={tinaField(content, 'aboutLabel')}>{content.aboutLabel?.trim() || 'About me'}</p>
+        <h2 id="about-title" data-tina-field={tinaField(content, 'aboutTitle')}>{content.aboutTitle?.trim() || content.name}</h2>
+      </div>
+      <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
+    </section>
+
+    <Contact content={content} />
+  </main>
+</SiteBody>
