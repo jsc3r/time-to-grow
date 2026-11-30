@@ -8,8 +8,8 @@ export const getHome = () =>
 
 export type HomeContent = Awaited<ReturnType<typeof getHome>>['data']['homepage'];
 
-export const sectionHeadings = (content: HomeContent) => ({
-  services: content.servicesTitle?.trim() || 'Services',
-  about: content.aboutTitle?.trim() || content.name,
-  contact: content.contactTitle?.trim() || 'Get in touch',
+export const sectionLabels = (content: HomeContent) => ({
+  services: content.servicesLabel?.trim() || 'Services',
+  about: content.aboutLabel?.trim() || 'About me',
+  contact: content.contactLabel?.trim() || 'Contact',
 });

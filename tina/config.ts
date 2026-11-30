@@ -39,6 +39,7 @@ export default defineConfig({
             description: 'Leave blank to use the default photo.',
           },
           { type: 'string', name: 'heroImageAlt', label: 'Hero image alt text', description: 'Briefly describe the selected image for screen reader users.' },
+          { type: 'string', name: 'servicesLabel', label: 'Services section label' },
           { type: 'string', name: 'servicesTitle', label: 'Services heading' },
           { type: 'string', name: 'aboutLabel', label: 'About section label' },
           { type: 'string', name: 'aboutTitle', label: 'About heading', description: 'Defaults to the midwife’s name.' },

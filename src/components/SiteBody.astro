@@ -1,6 +1,6 @@
 ---
 import { tinaField } from '@tinacms/astro/tina-field';
-import { sectionHeadings, type HomeContent } from '../lib/content';
+import { sectionLabels, type HomeContent } from '../lib/content';
 
 interface Props {
   content: HomeContent;
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { content, logo } = Astro.props;
-const headings = sectionHeadings(content);
+const labels = sectionLabels(content);
 const logoField = tinaField(content, 'logo');
 const footerLinks = content.footerLinks;
 ---
@@ -21,9 +21,9 @@ const footerLinks = content.footerLinks;
       <span>Time to Grow</span>
     </a>
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="/#services">{headings.services}</a>
-      <a href="/#about">{headings.about}</a>
-      <a class="nav-contact" href="/#contact">{headings.contact}</a>
+      <a href="/#services">{labels.services}</a>
+      <a href="/#about">{labels.about}</a>
+      <a class="nav-contact" href="/#contact">{labels.contact}</a>
     </nav>
   </div>
 </header>
