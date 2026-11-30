@@ -1,4 +1,5 @@
 import { defineConfig } from 'tinacms';
+import { PalettePresets } from './PalettePresets';
 import { contactEmail, internationalNumber } from '../src/lib/contact';
 
 export default defineConfig({
@@ -105,6 +106,13 @@ export default defineConfig({
             name: 'palette',
             label: 'Color palette',
             fields: [
+              {
+                type: 'string',
+                name: 'preset',
+                label: 'Color scheme',
+                description: 'Applies a complete palette. You can adjust any color below before saving.',
+                ui: { component: PalettePresets },
+              },
               { type: 'string', name: 'primary', label: 'Primary (buttons and labels)', ui: { component: 'color' } },
               { type: 'string', name: 'secondary', label: 'Secondary (highlighted backgrounds)', ui: { component: 'color' } },
               { type: 'string', name: 'accent', label: 'Accent (keyboard focus)', ui: { component: 'color' } },

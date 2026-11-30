@@ -37,12 +37,26 @@ const favicon = logoSource(logo);
       </SiteBody>
     </slot>
     <script>
+      const headerSize = new ResizeObserver(([entry]) => {
+        document.documentElement.style.setProperty('--site-header-height', `${entry.target.getBoundingClientRect().height}px`);
+      });
+      let header: HTMLElement | null = null;
+      function observeHeader() {
+        const nextHeader = document.querySelector<HTMLElement>('.site-header');
+        if (nextHeader === header) return;
+        if (header) headerSize.unobserve(header);
+        header = nextHeader;
+        if (header) headerSize.observe(header);
+      }
+      observeHeader();
+
       if (window.self !== window.top) {
         const preview = document.querySelector('[data-tina-island="/tina-island/homepage"]');
         const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
         if (preview && favicon) {
           // Tina replaces the preview body while the document head stays in place.
           new MutationObserver(() => {
+            observeHeader();
             const logo = preview.querySelector<HTMLImageElement>('.site-header .brand-mark');
             if (logo && favicon.href !== logo.src) favicon.href = logo.src;
           }).observe(preview, { childList: true });
