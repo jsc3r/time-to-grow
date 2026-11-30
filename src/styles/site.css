@@ -58,12 +58,16 @@ section[id] { scroll-margin-top: 26px; }
 .about-copy { max-width: 48ch; font-size: 1.07rem; white-space: pre-line; }
 .contact { margin-bottom: clamp(2.5rem, 6vw, 5.5rem); }
 .contact-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1.75rem clamp(2rem, 7vw, 6rem); border-radius: 1.25rem; background: var(--secondary); padding: clamp(1.5rem, 5vw, 4.5rem); }
-.contact h2 + p { margin-top: .9rem; max-width: 36ch; }
+.contact h2 + p { margin-top: .9rem; max-width: 36ch; white-space: pre-line; }
+.contact-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.contact-links a { display: inline-flex; align-items: center; min-height: 2.75rem; border: 1px solid var(--control-border); border-radius: 999px; padding: .5rem .85rem; font-size: .9rem; }
 .contact-form fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
 .form-field { display: grid; gap: .4rem; margin-bottom: .85rem; }
 .form-field label { font-size: .91rem; font-weight: 620; }
-.form-field input { width: 100%; border: 1px solid var(--control-border); border-radius: .5rem; min-height: 2.8rem; padding: .55rem .7rem; background: var(--background); color: var(--text); font: inherit; }
-fieldset:disabled .button { background: var(--primary); border-color: var(--primary); opacity: .75; cursor: default; }
+.form-field input, .form-field textarea { width: 100%; border: 1px solid var(--control-border); border-radius: .5rem; min-height: 2.8rem; padding: .55rem .7rem; background: var(--background); color: var(--text); font: inherit; }
+.form-field textarea { resize: vertical; }
+.contact-submit { width: fit-content; }
+fieldset:disabled .button { background: var(--primary); border-color: var(--primary); opacity: .75; pointer-events: none; }
 .form-hint, .form-status { font-size: .79rem; margin-bottom: .8rem; }
 .form-status { margin: .8rem 0 0; }
 .site-footer { border-top: 1px solid var(--border); }

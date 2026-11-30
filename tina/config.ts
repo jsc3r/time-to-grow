@@ -1,4 +1,5 @@
 import { defineConfig } from 'tinacms';
+import { contactEmail, internationalNumber } from '../src/lib/contact';
 
 export default defineConfig({
   branch: process.env.GITHUB_BRANCH || process.env.WORKERS_CI_BRANCH || 'main',
@@ -43,6 +44,51 @@ export default defineConfig({
           { type: 'string', name: 'about', label: 'About me', ui: { component: 'textarea' }, required: true },
           { type: 'string', name: 'contactLabel', label: 'Contact section label' },
           { type: 'string', name: 'contactTitle', label: 'Contact heading' },
+          {
+            type: 'object',
+            name: 'contactDetails',
+            label: 'Contact options',
+            fields: [
+              {
+                type: 'string',
+                name: 'email',
+                label: 'Public email address',
+                description: 'Destination for the email link. Set this before publishing.',
+                ui: { validate: (value) => value?.trim() && !contactEmail(value) ? 'Enter a valid email address.' : undefined },
+              },
+              { type: 'boolean', name: 'showPhone', label: 'Show call link' },
+              {
+                type: 'string',
+                name: 'phone',
+                label: 'Phone number for calls',
+                description: 'Include the country code, for example +49 for Germany.',
+                ui: { validate: (value) => value?.trim() && !internationalNumber(value) ? 'Enter a phone number with its country code.' : undefined },
+              },
+              { type: 'boolean', name: 'showWhatsApp', label: 'Show WhatsApp link' },
+              {
+                type: 'string',
+                name: 'whatsApp',
+                label: 'WhatsApp number',
+                description: 'Enter the number registered with WhatsApp, including the country code.',
+                ui: { validate: (value) => value?.trim() && !internationalNumber(value) ? 'Enter a phone number with its country code.' : undefined },
+              },
+            ],
+          },
+          {
+            type: 'object',
+            name: 'contactText',
+            label: 'Contact text',
+            fields: [
+              { type: 'string', name: 'description', label: 'Description', ui: { component: 'textarea' } },
+              { type: 'string', name: 'nameLabel', label: 'Name field label' },
+              { type: 'string', name: 'emailLabel', label: 'Email field label' },
+              { type: 'string', name: 'messageLabel', label: 'Message field label' },
+              { type: 'string', name: 'emailLinkLabel', label: 'Email link text' },
+              { type: 'string', name: 'phoneLinkLabel', label: 'Call link text' },
+              { type: 'string', name: 'whatsAppLinkLabel', label: 'WhatsApp link text' },
+              { type: 'string', name: 'submitLabel', label: 'Send button text' },
+            ],
+          },
           {
             type: 'object',
             name: 'services',

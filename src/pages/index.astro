@@ -2,10 +2,16 @@
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import Site from '../layouts/Site.astro';
 import HomeContent from '../components/HomeContent.astro';
+import { contactEmail } from '../lib/contact';
 import { getHome } from '../lib/content';
 import { homeWrapper } from '../lib/islands';
+import { siteLive } from '../lib/site';
 
 const { data: { homepage } } = await getHome();
+
+if (siteLive && !contactEmail(homepage.contactDetails?.email)) {
+  throw new Error('SITE_LIVE=true requires a valid public email address in TinaCMS under Home page → Contact options.');
+}
 ---
 
 <Site title={`Time to Grow · ${homepage.name}`} description={homepage.introduction} logo={homepage.logo}>
