@@ -1,0 +1,1 @@
+Copyright © 2026 jsc3r. All rights reserved. The source code is available for public viewing. You need prior permission to run your own deployment, redistribute the code, or publish modifications, except where applicable law or GitHub’s terms already allow it. Third-party components are governed by their own licenses.
