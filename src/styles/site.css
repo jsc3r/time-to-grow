@@ -34,7 +34,7 @@ section[id] { scroll-margin-top: 26px; }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 83px; }
 .brand { display: inline-flex; align-items: center; gap: .65rem;
   font-family: var(--serif), serif; font-size: 1.18rem; font-weight: 560; text-decoration: none; }
-.brand-mark { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; background: var(--primary); color: var(--background); border-radius: 50%; font: 1.05rem/1 system-ui, sans-serif; }
+.brand-mark { flex: none; width: 2rem; height: 2rem; }
 .header-nav, .footer-inner nav { display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2.15rem); font-size: .9rem; }
 .header-nav a { text-decoration: none; }
 .header-nav a:hover, .footer-inner nav a:hover { text-decoration: underline; }
