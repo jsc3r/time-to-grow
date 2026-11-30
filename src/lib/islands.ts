@@ -4,7 +4,7 @@ import type { HomepageQuery } from '../../tina/__generated__/types';
 import HomeContent from '../components/HomeContent.astro';
 import { getHome } from './content';
 
-export const homeWrapper = { tag: 'div' } as const;
+export const homeWrapper = { tag: 'div', className: 'site-page' } as const;
 
 export const islands: IslandRegistry = {
   homepage: {

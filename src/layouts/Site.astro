@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
+import { ClientRouter, fade } from 'astro:transitions';
 import '../styles/site.css';
 import SiteBody from '../components/SiteBody.astro';
 import SitePalette from '../components/SitePalette.astro';
@@ -19,7 +20,7 @@ const favicon = logoSource(content.logo);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:name="root" transition:animate={fade({ duration: '280ms' })}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,6 +28,7 @@ const favicon = logoSource(content.logo);
     {!siteLive && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <link rel="icon" href={favicon} />
+    <ClientRouter fallback="animate" />
     {!Astro.slots.has('body') && <SitePalette palette={content.palette} />}
   </head>
   <body>
@@ -47,20 +49,23 @@ const favicon = logoSource(content.logo);
         header = nextHeader;
         if (header) headerSize.observe(header);
       }
-      observeHeader();
-
-      if (window.self !== window.top) {
-        const preview = document.querySelector('[data-tina-island="/tina-island/homepage"]');
+      const previewChanges = new MutationObserver(() => {
+        observeHeader();
         const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-        if (preview && favicon) {
-          // Tina replaces the preview body while the document head stays in place.
-          new MutationObserver(() => {
-            observeHeader();
-            const logo = preview.querySelector<HTMLImageElement>('.site-header .brand-mark');
-            if (logo && favicon.href !== logo.src) favicon.href = logo.src;
-          }).observe(preview, { childList: true });
-        }
+        const logo = header?.querySelector<HTMLImageElement>('.brand-mark');
+        if (favicon && logo && favicon.href !== logo.src) favicon.href = logo.src;
+      });
+
+      function observePage() {
+        observeHeader();
+        previewChanges.disconnect();
+        if (window.self === window.top) return;
+        const preview = document.querySelector('[data-tina-island="/tina-island/homepage"]');
+        if (preview) previewChanges.observe(preview, { childList: true });
       }
+
+      observePage();
+      document.addEventListener('astro:after-swap', observePage);
     </script>
   </body>
 </html>

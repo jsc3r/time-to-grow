@@ -22,7 +22,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
+body, .site-page { display: flex; flex-direction: column; }
+body { margin: 0; min-block-size: 100vh; }
+.site-page { flex: 1 0 auto; }
 a { color: inherit; text-underline-offset: .23em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 p { margin: 0; line-height: 1.65; color: var(--muted-text); }
@@ -77,8 +79,8 @@ section[id] { scroll-margin-top: 26px; }
 fieldset:disabled .button { background: var(--primary); border-color: var(--primary); opacity: .75; pointer-events: none; }
 .form-hint, .form-status { font-size: .79rem; margin-bottom: .8rem; }
 .form-status { margin: .8rem 0 0; }
-.site-footer { border-top: 1px solid var(--border); }
-.legal { min-height: 65vh; padding-block: clamp(2.5rem, 7vw, 6rem); }
+.site-footer { margin-block-start: auto; border-top: 1px solid var(--border); }
+.legal { padding-block: clamp(2.5rem, 7vw, 6rem); }
 .legal h1 { margin-bottom: 1.5rem; }
 .legal h2 { font-size: 1.7rem; margin: 1.75rem 0 .6rem; }
 .legal p { max-width: 65ch; margin-bottom: .6rem; }
