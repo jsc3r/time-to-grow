@@ -13,7 +13,7 @@ const logoField = tinaField(content, 'logo');
 const footerLinks = content.footerLinks;
 ---
 
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#content" data-astro-reload>Skip to content</a>
 <header class="site-header">
   <div class="page-width header-inner">
     <a class="brand" href="/" aria-label="Time to Grow – Home">
@@ -35,10 +35,10 @@ const footerLinks = content.footerLinks;
       <span>Time to Grow</span>
     </a>
     <nav aria-label="Legal information">
-      <a href="/legal-notice/" data-tina-field={footerLinks ? tinaField(footerLinks, 'legalNotice') : tinaField(content, 'footerLinks')}>
+      <a href="/legal-notice/" aria-current={Astro.url.pathname === '/legal-notice/' ? 'page' : undefined} data-tina-field={footerLinks ? tinaField(footerLinks, 'legalNotice') : tinaField(content, 'footerLinks')}>
         {footerLinks?.legalNotice?.trim() || 'Legal notice'}
       </a>
-      <a href="/privacy/" data-tina-field={footerLinks ? tinaField(footerLinks, 'privacy') : tinaField(content, 'footerLinks')}>
+      <a href="/privacy/" aria-current={Astro.url.pathname === '/privacy/' ? 'page' : undefined} data-tina-field={footerLinks ? tinaField(footerLinks, 'privacy') : tinaField(content, 'footerLinks')}>
         {footerLinks?.privacy?.trim() || 'Privacy'}
       </a>
     </nav>

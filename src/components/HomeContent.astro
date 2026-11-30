@@ -48,7 +48,7 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby b
         <p class="intro" data-tina-field={tinaField(content, 'servicesLabel')}>{labels.services}</p>
       )}
       <h2 id="services-title" data-tina-field={tinaField(content, 'servicesTitle')}>{servicesTitle}</h2>
-      <ul class="service-list" data-tina-field={tinaField(content, 'services')}>
+      <ul class="service-list" role="list" data-tina-field={tinaField(content, 'services')}>
         {(content.services ?? []).map((item) => item && (
           <li>
             <h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3>

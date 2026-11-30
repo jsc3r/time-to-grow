@@ -1,18 +1,9 @@
 import React from 'react';
 import { wrapFieldsWithMeta } from 'tinacms';
+import { defaultPalette } from '../src/lib/palette';
 
 const presets = {
-  'Green (original)': {
-    primary: '#304b3c',
-    secondary: '#e8eee3',
-    accent: '#a14d28',
-    background: '#faf7f0',
-    text: '#24362a',
-    mutedText: '#526453',
-    buttonText: '#ffffff',
-    border: '#d3dacf',
-    controlBorder: '#9dad9b',
-  },
+  'Green (original)': defaultPalette,
   Lavender: {
     primary: '#514078',
     secondary: '#ebe5f8',

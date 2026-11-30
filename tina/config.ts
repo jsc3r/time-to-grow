@@ -1,5 +1,6 @@
 import { defineConfig } from 'tinacms';
 import { PalettePresets } from './PalettePresets';
+import { paletteContrastError } from '../src/lib/palette';
 import { contactEmail, internationalNumber } from '../src/lib/contact';
 
 export default defineConfig({
@@ -38,7 +39,7 @@ export default defineConfig({
             accept: 'image',
             description: 'Leave blank to use the default photo.',
           },
-          { type: 'string', name: 'heroImageAlt', label: 'Hero image alt text', description: 'Briefly describe the selected image for screen reader users.' },
+          { type: 'string', name: 'heroImageAlt', label: 'Hero image alt text', description: 'Describe a meaningful image for screen reader users. Leave this blank for a purely decorative image.' },
           { type: 'string', name: 'servicesLabel', label: 'Services section label' },
           { type: 'string', name: 'servicesTitle', label: 'Services heading' },
           { type: 'string', name: 'aboutLabel', label: 'About section label' },
@@ -122,6 +123,8 @@ export default defineConfig({
             type: 'object',
             name: 'palette',
             label: 'Color palette',
+            description: 'Custom colors must meet contrast requirements. The preview uses the green palette while contrast is too low.',
+            ui: { validate: paletteContrastError },
             fields: [
               {
                 type: 'string',
