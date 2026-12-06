@@ -2,6 +2,7 @@
 import { tinaField } from '@tinacms/astro/tina-field';
 import { sectionLabels, type HomeContent } from '../lib/content';
 import { contactEmail, internationalNumber } from '../lib/contact';
+import { imageSource } from '../lib/media';
 import { formAction, formPreview } from '../lib/site';
 
 interface Props {
@@ -13,6 +14,7 @@ const { content, standalone = false } = Astro.props;
 const Heading = standalone ? 'h1' : 'h2';
 const details = content.contactDetails;
 const text = content.contactText;
+const contactImage = imageSource(content.contactImage, '/illustrations/expecting-line.webp');
 const textField = (field: keyof Omit<NonNullable<HomeContent['contactText']>, '__typename'>) =>
   text ? tinaField(text, field) : tinaField(content, 'contactText');
 const email = contactEmail(details?.email) ?? 'contact@example.com';
@@ -27,10 +29,19 @@ const [, privacyStart, privacyLink, privacyEnd] = privacyLabel.match(/^(.*?)\[([
 
 <section id="contact" class:list={['contact', 'page-width', { 'contact-page': standalone }]} aria-labelledby="contact-title">
   <div class="contact-inner">
-    <div data-enter-group>
+    <div class="contact-intro" data-enter-group>
       <p class="intro" data-tina-field={tinaField(content, 'contactLabel')}>{sectionLabels(content).contact}</p>
       <Heading id="contact-title" data-tina-field={tinaField(content, 'contactTitle')}>{content.contactTitle?.trim() || 'Get in touch'}</Heading>
       <p data-tina-field={textField('description')}>{text?.description?.trim() || 'Send me a message using the form below. I’ll get back to you by email.'}</p>
+      <div class="contact-illustration">
+        <img
+          src={contactImage}
+          alt={content.contactImageAlt?.trim() ?? ''}
+          loading="lazy"
+          decoding="async"
+          data-tina-field={tinaField(content, 'contactImage')}
+        />
+      </div>
     </div>
     <form class="contact-form" action={formAction} method="post" aria-labelledby="contact-title">
       <fieldset disabled={!formAction} data-enter-group>

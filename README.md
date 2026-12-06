@@ -14,7 +14,7 @@ npm run dev
 ```
 
 - The homepage is at `http://localhost:4321/`.
-- TinaCMS is at `http://localhost:4321/admin/`. Select **Enter Edit Mode** to open the homepage in the visual editor. Click highlighted content to edit its field. Use **Site logo and favicon** and **Hero image** to select or upload images, and set **Hero image alt text** for the selected photo. Local uploads go to `public/media/`, and saving the document updates `src/content/homepage/home.json`.
+- TinaCMS is at `http://localhost:4321/admin/`. Select **Enter Edit Mode** to open the homepage in the visual editor. Click highlighted content to edit its field. Under **Home page**, use **Site logo and favicon**, **Hero image**, **Services image**, **About image** and **Contact image** to select or upload images. Use transparent files if the page background should show through, and add alt text for images that convey information. Local uploads go to `public/media/`, and saving the document updates `src/content/homepage/home.json`.
 - Edit the shared form labels under **Home page → Contact text** and the footer labels under **Home page → Footer link text**. Use the site links in the visual preview to switch pages.
 - Edit **Legal notice** and **Privacy notice** under **Legal pages** in TinaCMS. The documents are stored in `src/content/legal/`.
 - In local development, the form posts to `/contact-preview/` and displays a test confirmation. This endpoint discards submissions.
