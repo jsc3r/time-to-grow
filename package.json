@@ -8,8 +8,11 @@
     "npm": "^12.2.3"
   },
   "scripts": {
+    "predev": "node scripts/prepare-content.mjs",
     "dev": "tinacms dev -c \"astro dev\"",
+    "prebuild": "node scripts/prepare-content.mjs",
     "build": "tinacms build --content=local -c \"astro build\"",
+    "prebuild:local": "node scripts/prepare-content.mjs",
     "build:local": "tinacms dev --noWatch -c \"astro build\"",
     "start": "node dist/server/entry.mjs",
     "deploy": "wrangler deploy"

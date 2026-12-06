@@ -7,3 +7,4 @@ dist/
 tina/__generated__/
 public/admin/
 .idea/
+/.content/
