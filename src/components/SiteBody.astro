@@ -5,9 +5,10 @@ import { sectionLabels, type HomeContent } from '../lib/content';
 interface Props {
   content: HomeContent;
   logo: string;
+  currentPage?: 'home' | 'contact';
 }
 
-const { content, logo } = Astro.props;
+const { content, logo, currentPage } = Astro.props;
 const labels = sectionLabels(content);
 const logoField = tinaField(content, 'logo');
 const footerLinks = content.footerLinks;
@@ -20,11 +21,19 @@ const footerLinks = content.footerLinks;
       <img class="brand-mark" src={logo} alt="" width="32" height="32" data-tina-field={logoField} />
       <span>Time to Grow</span>
     </a>
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href="/#services">{labels.services}</a>
-      <a href="/#about">{labels.about}</a>
-      <a class="nav-contact" href="/#contact">{labels.contact}</a>
-    </nav>
+    <site-navigation data-current-page={currentPage}>
+      <nav class="header-nav" aria-label="Main navigation">
+        <button class="nav-toggle" type="button" aria-label="Main menu" aria-expanded="false" aria-controls="main-nav-links">
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="nav-links" id="main-nav-links">
+          <a href="/" aria-current={currentPage === 'home' ? 'page' : undefined}>Home</a>
+          <a href="/#services" data-nav-section="services">{labels.services}</a>
+          <a href="/#about" data-nav-section="about">{labels.about}</a>
+          <a href="/contact/" data-nav-section="contact" aria-current={currentPage === 'contact' ? 'page' : undefined} data-tina-field={tinaField(content, 'contactLabel')}>{labels.contact}</a>
+        </div>
+      </nav>
+    </site-navigation>
   </div>
 </header>
 <slot />
@@ -44,3 +53,69 @@ const footerLinks = content.footerLinks;
     </nav>
   </div>
 </footer>
+
+<script>
+  class SiteNavigation extends HTMLElement {
+    private events?: AbortController;
+
+    connectedCallback() {
+      const toggle = this.querySelector<HTMLButtonElement>('.nav-toggle');
+      if (!toggle) return;
+
+      this.events = new AbortController();
+      const options = { signal: this.events.signal };
+      const mobile = window.matchMedia('(max-width: 660px)');
+      const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+      const close = (restoreFocus = false) => {
+        toggle.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) toggle.focus();
+      };
+
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', String(!isOpen()));
+      }, options);
+
+      document.addEventListener('click', (event) => {
+        if (!isOpen() || !(event.target instanceof Element)) return;
+        if (!this.contains(event.target)) close();
+        else if (event.target.closest('a')) close(true);
+      }, options);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !isOpen()) return;
+        event.preventDefault();
+        close(this.contains(document.activeElement));
+      }, options);
+
+      mobile.addEventListener('change', () => close(), options);
+
+      if (this.dataset.currentPage === 'home') {
+        const home = this.querySelector<HTMLAnchorElement>('.nav-links a[href="/"]');
+        const sectionLinks = [...this.querySelectorAll<HTMLAnchorElement>('[data-nav-section]')];
+        const updateCurrentSection = () => {
+          const headerBottom = this.closest('header')?.getBoundingClientRect().bottom ?? 0;
+          const readingLine = headerBottom + (window.innerHeight - headerBottom) / 4;
+          let current = home;
+          for (const link of sectionLinks) {
+            const section = document.getElementById(link.dataset.navSection ?? '');
+            if (section && section.getBoundingClientRect().top <= readingLine) current = link;
+          }
+          const previous = this.querySelector('.nav-links [aria-current]');
+          if (previous === current) return;
+          previous?.removeAttribute('aria-current');
+          current?.setAttribute('aria-current', current === home ? 'page' : 'location');
+        };
+        requestAnimationFrame(updateCurrentSection);
+        window.addEventListener('scroll', updateCurrentSection, { ...options, passive: true });
+        window.addEventListener('resize', updateCurrentSection, options);
+        document.addEventListener('astro:page-load', updateCurrentSection, options);
+      }
+    }
+
+    disconnectedCallback() {
+      this.events?.abort();
+    }
+  }
+
+  customElements.define('site-navigation', SiteNavigation);
+</script>

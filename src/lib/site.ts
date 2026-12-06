@@ -6,4 +6,5 @@ if (live && !/^https:\/\/(?:www\.)?formpost\.eu\/f\/[a-zA-Z0-9_-]+\/?$/.test(end
 }
 
 export const siteLive = live;
-export const formAction = live ? endpoint : undefined;
+export const formPreview = import.meta.env.DEV && !live;
+export const formAction = live ? endpoint : formPreview ? '/contact-preview/' : undefined;

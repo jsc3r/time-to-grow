@@ -60,7 +60,7 @@ const favicon = logoSource(content.logo);
         observeHeader();
         previewChanges.disconnect();
         if (window.self === window.top) return;
-        const preview = document.querySelector('[data-tina-island="/tina-island/homepage"]');
+        const preview = document.querySelector('[data-tina-island]');
         if (preview) previewChanges.observe(preview, { childList: true });
       }
 

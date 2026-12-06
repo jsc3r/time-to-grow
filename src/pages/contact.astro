@@ -1,0 +1,19 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import ContactContent from '../components/ContactContent.astro';
+import Site from '../layouts/Site.astro';
+import { getHome, sectionLabels } from '../lib/content';
+import { homeWrapper } from '../lib/islands';
+
+const { data: { homepage } } = await getHome();
+---
+
+<Site
+  title={`${sectionLabels(homepage).contact} · Time to Grow`}
+  description={homepage.contactText?.description?.trim() || 'Contact the Time to Grow midwifery practice.'}
+  content={homepage}
+>
+  <TinaIsland slot="body" name="contact" wrapper={homeWrapper} primary>
+    <ContactContent content={homepage} />
+  </TinaIsland>
+</Site>

@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import { getHome } from '../lib/content';
+import { formPreview } from '../lib/site';
+
+export const prerender = false;
+
+if (!formPreview) return new Response(null, { status: 404 });
+if (Astro.request.method !== 'POST') {
+  return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+}
+
+const { data: { homepage } } = await getHome();
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<Site title="Test submission received · Time to Grow" description="Local contact form confirmation" content={homepage}>
+  <main id="content" class="page-width legal" tabindex="-1">
+    <h1>Test submission received</h1>
+    <p>This confirmation is part of the local test mode.</p>
+    <a class="button" href="/contact/">Back to contact</a>
+  </main>
+</Site>

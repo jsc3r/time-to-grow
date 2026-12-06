@@ -1,0 +1,23 @@
+---
+import type { HomeContent } from '../lib/content';
+import { logoSource } from '../lib/media';
+import { siteLive } from '../lib/site';
+import Contact from './Contact.astro';
+import SiteBody from './SiteBody.astro';
+import SitePalette from './SitePalette.astro';
+
+interface Props {
+  content: HomeContent;
+}
+
+const { content } = Astro.props;
+---
+
+<SitePalette palette={content.palette} />
+
+<SiteBody content={content} logo={logoSource(content.logo)} currentPage="contact">
+  <main id="content" tabindex="-1">
+    {!siteLive && <p class="preview-note">Preview with sample content</p>}
+    <Contact content={content} standalone />
+  </main>
+</SiteBody>

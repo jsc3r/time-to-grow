@@ -20,7 +20,7 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby b
 
 <SitePalette palette={content.palette} />
 
-<SiteBody content={content} logo={logoSource(content.logo)}>
+<SiteBody content={content} logo={logoSource(content.logo)} currentPage="home">
   <main id="content" tabindex="-1">
     {!siteLive && <p class="preview-note">Preview with sample content</p>}
 
