@@ -15,7 +15,7 @@ const { content } = Astro.props;
 const labels = sectionLabels(content);
 const servicesTitle = content.servicesTitle?.trim() || 'Services';
 const heroImage = imageSource(content.heroImage, '');
-const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby booties on light linen';
+const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : '';
 ---
 
 <SitePalette palette={content.palette} />
@@ -31,12 +31,12 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby b
         <p class="hero-description" data-tina-field={tinaField(content, 'introduction')}>{content.introduction}</p>
         <a class="button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-image">
+      <div class:list={['hero-image', { 'hero-illustration': !heroImage }]}>
         <img
-          src={heroImage || '/midwifery.webp'}
+          src={heroImage || '/illustrations/pregnancy.webp'}
           alt={heroAlt}
-          width="880"
-          height="1100"
+          width={heroImage ? 880 : 819}
+          height={heroImage ? 1100 : 1024}
           fetchpriority="high"
           data-tina-field={tinaField(content, 'heroImage')}
         />
@@ -59,11 +59,14 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : 'Knitted baby b
     </section>
 
     <section id="about" class="about page-width" aria-labelledby="about-title">
-      <div>
+      <div class="about-content">
         <p class="intro" data-tina-field={tinaField(content, 'aboutLabel')}>{labels.about}</p>
         <h2 id="about-title" data-tina-field={tinaField(content, 'aboutTitle')}>{content.aboutTitle?.trim() || content.name}</h2>
+        <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
       </div>
-      <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
+      <div class="about-illustration">
+        <img src="/illustrations/early-days.webp" alt="" width="840" height="840" loading="lazy" decoding="async" />
+      </div>
     </section>
 
     <Contact content={content} />

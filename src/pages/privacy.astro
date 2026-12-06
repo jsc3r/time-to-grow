@@ -1,35 +1,5 @@
 ---
-import Site from '../layouts/Site.astro';
-import { getHome } from '../lib/content';
-
-const { data: { homepage } } = await getHome();
+import LegalPage from '../components/LegalPage.astro';
 ---
 
-<Site title="Privacy notice · Time to Grow" description="How Time to Grow handles website and contact form data" content={homepage}>
-  <main id="content" class="page-width legal" tabindex="-1">
-    <h1>Privacy notice</h1>
-    <p>This notice explains how the Time to Grow midwifery practice handles personal data when you visit this website or contact the practice.</p>
-
-    <h2>Data controller</h2>
-    <p>[Full name of the midwife or practice, postal address and privacy contact email]</p>
-
-    <h2>Website hosting</h2>
-    <p>Cloudflare Workers hosts this website. When you visit, Cloudflare processes technical information such as your IP address to deliver the pages and protect the website. The legal basis is the practice’s legitimate interest in operating a secure, reliable website under Article 6(1)(f) GDPR. <a href="https://www.cloudflare.com/trust-hub/gdpr/">Cloudflare GDPR information</a></p>
-    <p>[Confirm the hosting log retention period and the applicable safeguards for any transfers outside the EEA.]</p>
-
-    <h2>Contact enquiries</h2>
-    <p>The form on the home page and the Contact page collects your name, email address, postal address, estimated due date, message, and confirmation that you read and accept this notice. You can also give your phone number. The practice uses this information to reply and to assess whether it can provide care in your area around your due date.</p>
-    <p>The phone number is optional. The other fields are needed to submit the form. Please limit your message to information relevant to your enquiry.</p>
-    <p>To suggest matching German cities and towns, the practice’s website sends the postal code to <a href="https://docs.zippopotam.us/docs/getting-started/">Zippopotam.us</a> as soon as you enter five digits, before you submit the form. The lookup shares only the postal code from the form. The matching places come from <a href="https://www.geonames.org/export/zip/">GeoNames</a> data.</p>
-    <p>For requests about midwifery services, the practice processes the information needed to take steps at your request before entering into a care agreement under Article 6(1)(b) GDPR. For other enquiries, its legitimate interest in replying to messages is the basis under Article 6(1)(f) GDPR.</p>
-    <p>Your estimated due date and any health information in your message may be health data. [Confirm and specify the applicable condition under Article 9 GDPR for handling health data in enquiries.]</p>
-
-    <h2>Form delivery and retention</h2>
-    <p>FormPost processes submissions on the practice’s behalf in Germany. It checks them for spam, stores them in the practice’s FormPost account, and sends the submitted information to the practice’s email inbox. Submissions in FormPost are stored until the practice deletes them or deletes the associated form. <a href="https://www.formpost.eu/datenschutz?locale=en">FormPost privacy policy</a></p>
-    <p>[Add the practice’s inbox provider and the retention period or deletion criteria for enquiries in FormPost and in the inbox. Describe any applicable safeguards for transfers outside the EEA.]</p>
-
-    <h2>Your rights</h2>
-    <p>Under the GDPR, you can request access, correction, erasure or restriction of processing and, where applicable, data portability. You can object to processing based on legitimate interests. Where processing relies on consent, you can withdraw it at any time. Withdrawal applies to future processing.</p>
-    <p>To exercise your rights, use the privacy contact above. You can also lodge a complaint with a data protection supervisory authority. [Add the practice’s competent supervisory authority and its contact details.] <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">Read the GDPR</a></p>
-  </main>
-</Site>
+<LegalPage name="privacy" />

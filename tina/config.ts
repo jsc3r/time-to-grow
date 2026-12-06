@@ -12,6 +12,28 @@ export default defineConfig({
   schema: {
     collections: [
       {
+        name: 'legalPage',
+        label: 'Legal pages',
+        path: 'src/content/legal',
+        format: 'md',
+        ui: {
+          allowedActions: { create: false, delete: false },
+          router: ({ document }) => `/${document._sys.filename}/`,
+        },
+        fields: [
+          { type: 'string', name: 'title', label: 'Page title', isTitle: true, required: true },
+          { type: 'string', name: 'description', label: 'Page description', ui: { component: 'textarea' } },
+          {
+            type: 'rich-text',
+            name: 'body',
+            label: 'Page text',
+            description: 'Replace square-bracketed placeholders with the practice’s details and remove sections that do not apply.',
+            isBody: true,
+            required: true,
+          },
+        ],
+      },
+      {
         name: 'homepage',
         label: 'Home page',
         path: 'src/content/homepage',
@@ -91,6 +113,7 @@ export default defineConfig({
               { type: 'string', name: 'houseNumberLabel', label: 'House number field label' },
               { type: 'string', name: 'postalCodeLabel', label: 'Postal code field label' },
               { type: 'string', name: 'cityLabel', label: 'City or town field label' },
+              { type: 'string', name: 'cityPlaceholder', label: 'City or town placeholder before postal code lookup' },
               { type: 'string', name: 'dueDateLabel', label: 'Estimated due date field label' },
               { type: 'string', name: 'messageLabel', label: 'Message field label' },
               { type: 'string', name: 'alternativeContactLabel', label: 'Introduction to alternative contact options' },
@@ -98,12 +121,11 @@ export default defineConfig({
               { type: 'string', name: 'phoneLinkLabel', label: 'Call link text' },
               { type: 'string', name: 'whatsAppLinkLabel', label: 'WhatsApp link text' },
               { type: 'string', name: 'submitLabel', label: 'Send button text' },
-              { type: 'string', name: 'privacyAcceptanceLabel', label: 'Privacy checkbox label' },
               {
                 type: 'string',
-                name: 'privacyHint',
-                label: 'Privacy hint',
-                description: 'Put the words you want to link to the privacy page in square brackets, for example [privacy notice].',
+                name: 'privacyAcceptanceLabel',
+                label: 'Privacy checkbox label',
+                description: 'Put the link text in square brackets, for example: I have read and accept the [privacy notice].',
                 ui: { component: 'textarea' },
               },
             ],

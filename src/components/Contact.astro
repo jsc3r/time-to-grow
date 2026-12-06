@@ -18,9 +18,11 @@ const textField = (field: keyof Omit<NonNullable<HomeContent['contactText']>, '_
 const email = contactEmail(details?.email) ?? 'contact@example.com';
 const phone = details?.showPhone ? internationalNumber(details.phone) : undefined;
 const whatsApp = details?.showWhatsApp ? internationalNumber(details.whatsApp) : undefined;
-const privacyHint = text?.privacyHint?.trim() || 'See the [privacy notice] for details on how your information is handled.';
-const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)\](.*)$/s)
-  ?? ['', `${privacyHint} `, 'Privacy notice', ''];
+const cityPlaceholder = text?.cityPlaceholder?.trim() || 'Enter your postal code first';
+const privacyLabel = text?.privacyAcceptanceLabel?.trim() || 'I have read and accept the [privacy notice].';
+const [, privacyStart, privacyLink, privacyEnd] = privacyLabel.match(/^(.*?)\[([^\[\]\n]+)\](.*)$/s)
+  ?? privacyLabel.match(/^(.*?)(privacy notice)(.*)$/is)
+  ?? ['', `${privacyLabel} `, 'Privacy notice', ''];
 ---
 
 <section id="contact" class:list={['contact', 'page-width', { 'contact-page': standalone }]} aria-labelledby="contact-title">
@@ -30,7 +32,7 @@ const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)
       <Heading id="contact-title" data-tina-field={tinaField(content, 'contactTitle')}>{content.contactTitle?.trim() || 'Get in touch'}</Heading>
       <p data-tina-field={textField('description')}>{text?.description?.trim() || 'Send me a message using the form below. I’ll get back to you by email.'}</p>
     </div>
-    <form class="contact-form" action={formAction} method="post" aria-labelledby="contact-title" aria-describedby="form-hint">
+    <form class="contact-form" action={formAction} method="post" aria-labelledby="contact-title">
       <fieldset disabled={!formAction}>
         <div class="form-field">
           <label for="contact-name"><span data-tina-field={textField('nameLabel')}>{text?.nameLabel?.trim() || 'Your name'}</span> <span class="required-mark" aria-hidden="true">*</span></label>
@@ -69,8 +71,8 @@ const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)
             </div>
             <div class="form-field">
               <label for="contact-city"><span data-tina-field={textField('cityLabel')}>{text?.cityLabel?.trim() || 'City or town'}</span> <span class="required-mark" aria-hidden="true">*</span></label>
-              <select id="contact-city" name="city" required aria-describedby="contact-city-error">
-                <option value="" selected disabled>Enter your postal code first</option>
+              <select id="contact-city" name="city" required disabled data-placeholder={cityPlaceholder} aria-describedby="contact-city-error">
+                <option value="" selected disabled data-tina-field={textField('cityPlaceholder')}>{cityPlaceholder}</option>
               </select>
               <p id="contact-city-error" class="form-error" hidden></p>
             </div>
@@ -87,14 +89,15 @@ const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)
           <p id="contact-message-error" class="form-error" hidden></p>
         </div>
         <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" />
-        <p id="form-hint" class="form-hint" data-tina-field={textField('privacyHint')}>{hintStart}<a href="/privacy/" target="_blank" rel="noopener">{hintLink.trim() || 'Privacy notice'}</a>{hintEnd} (Opens in a new tab.)</p>
         <div class="form-check">
-          <input id="contact-privacy" name="privacy_accepted" value="yes" type="checkbox" required aria-describedby="form-hint contact-privacy-error" />
-          <label for="contact-privacy"><span data-tina-field={textField('privacyAcceptanceLabel')}>{text?.privacyAcceptanceLabel?.trim() || 'I have read and accept the privacy notice.'}</span> <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="contact-privacy" name="privacy_accepted" value="yes" type="checkbox" required aria-labelledby="contact-privacy-label" aria-describedby="contact-privacy-error" />
+          <span id="contact-privacy-label" class="form-check-copy" data-tina-field={textField('privacyAcceptanceLabel')}>
+            {privacyStart && <label for="contact-privacy">{privacyStart}</label>}<a href="/privacy/" target="_blank" rel="noopener" title="Opens in a new tab">{privacyLink.trim() || 'Privacy notice'}</a>{privacyEnd && <label for="contact-privacy">{privacyEnd}</label>} <span class="required-mark" aria-hidden="true">*</span>
+          </span>
           <p id="contact-privacy-error" class="form-error" hidden></p>
         </div>
         <div class="contact-submit" data-tina-field={textField('submitLabel')}>
-          <button class="button" type="submit">{text?.submitLabel?.trim() || 'Send message'} <span aria-hidden="true">↗</span></button>
+          <button class="button" type="submit" disabled>{text?.submitLabel?.trim() || 'Send message'} <span aria-hidden="true">↗</span></button>
         </div>
       </fieldset>
       {formPreview && <p class="form-status">Test mode · Submissions produce a local confirmation only.</p>}
@@ -139,20 +142,47 @@ const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)
 </section>
 
 <script>
-  let postalCodeRequest: AbortController | undefined;
+  type ContactField = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
-  function showFieldError(field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) {
+  let postalCodeRequest: AbortController | undefined;
+  let firstInvalidField: ContactField | undefined;
+
+  function isFieldValid(field: ContactField) {
+    return field.validity.valid && (!field.required || field.value.trim() !== '');
+  }
+
+  function updateSubmitState(form: HTMLFormElement) {
+    const requiredFields = form.querySelectorAll<ContactField>('input[required], select[required], textarea[required]');
+    const ready = Array.from(requiredFields).every((field) => !field.matches(':disabled') && isFieldValid(field));
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submit) submit.disabled = !ready;
+    return ready;
+  }
+
+  function scrollToField(field: ContactField) {
+    const top = field.getBoundingClientRect().top;
+    const bottom = document.getElementById(`${field.id}-error`)?.getBoundingClientRect().bottom
+      ?? field.getBoundingClientRect().bottom;
+    const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+    if (top < headerBottom + 8 || bottom > window.innerHeight - 8) {
+      field.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  function showFieldError(field: ContactField, scroll = false) {
     const error = document.getElementById(`${field.id}-error`);
     if (!error) return;
 
-    const invalid = !field.validity.valid;
+    const invalid = !field.matches(':disabled') && !isFieldValid(field);
     if (invalid) field.setAttribute('aria-invalid', 'true');
     else field.removeAttribute('aria-invalid');
-    error.textContent = invalid ? field.validationMessage : '';
+    error.textContent = invalid ? field.validationMessage || 'Please fill out this field.' : '';
     error.hidden = !invalid;
+    if (invalid && scroll) scrollToField(field);
   }
 
   function setLocalityOptions(city: HTMLSelectElement, places: string[], hint: string) {
+    city.disabled = places.length === 0;
     city.toggleAttribute('data-multiple', places.length > 1);
     const placeholder = new Option(hint, '', true, true);
     placeholder.disabled = true;
@@ -163,8 +193,9 @@ const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)
   }
 
   async function updateLocality(postalCode: HTMLInputElement) {
-    const city = postalCode.form?.querySelector<HTMLSelectElement>('#contact-city');
-    if (!city) return;
+    const form = postalCode.form;
+    const city = form?.querySelector<HTMLSelectElement>('#contact-city');
+    if (!form || !city) return;
 
     const code = postalCode.value;
     if (city.dataset.postalCode === code) return;
@@ -173,7 +204,7 @@ const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)
     postalCodeRequest?.abort();
 
     if (!/^[0-9]{5}$/.test(code)) {
-      setLocalityOptions(city, [], 'Enter a valid postal code');
+      setLocalityOptions(city, [], city.dataset.placeholder ?? '');
       return;
     }
 
@@ -197,26 +228,59 @@ const [, hintStart, hintLink, hintEnd] = privacyHint.match(/^(.*?)\[([^\[\]\n]+)
       postalCode.setCustomValidity('This German postal code could not be found.');
     }
     setLocalityOptions(city, places, places.length ? 'Select your city or town' : 'Enter a valid postal code');
-    showFieldError(postalCode);
+    showFieldError(postalCode, true);
+    updateSubmitState(form);
   }
 
   function updateFieldError(event: Event) {
     const field = event.target;
     if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement)) return;
-    if (!field.form?.matches('.contact-form')) return;
-    if (field instanceof HTMLInputElement && field.id === 'contact-postal-code') updateLocality(field);
-    if (event.type === 'invalid' || field.validity.customError || field.hasAttribute('aria-invalid')) showFieldError(field);
+    const form = field.form;
+    if (!form?.matches('.contact-form')) return;
+
+    if (event.type === 'invalid') {
+      event.preventDefault();
+      showFieldError(field);
+      if (!firstInvalidField) {
+        firstInvalidField = field;
+        // Native validation can dispatch several invalid events in one pass.
+        queueMicrotask(() => {
+          firstInvalidField = undefined;
+          if (!field.isConnected || isFieldValid(field)) return;
+          field.focus({ preventScroll: true });
+          scrollToField(field);
+        });
+      }
+    } else {
+      if (field instanceof HTMLInputElement && field.id === 'contact-postal-code' && event.type !== 'focusout') {
+        updateLocality(field);
+      }
+      if (event.type === 'focusout' || field.hasAttribute('aria-invalid')) {
+        showFieldError(field, event.type === 'focusout');
+      }
+    }
+    updateSubmitState(form);
   }
 
-  function syncPostalCode() {
-    const postalCode = document.querySelector<HTMLInputElement>('.contact-form #contact-postal-code');
+  function syncContactForm() {
+    const form = document.querySelector<HTMLFormElement>('.contact-form');
+    if (!form) return;
+    const postalCode = form.querySelector<HTMLInputElement>('#contact-postal-code');
     if (postalCode?.value) updateLocality(postalCode);
+    updateSubmitState(form);
   }
 
   document.addEventListener('invalid', updateFieldError, true);
   document.addEventListener('input', updateFieldError);
   document.addEventListener('change', updateFieldError);
-  document.addEventListener('astro:page-load', syncPostalCode);
-  window.addEventListener('pageshow', syncPostalCode);
-  syncPostalCode();
+  document.addEventListener('focusout', updateFieldError);
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (form instanceof HTMLFormElement && form.matches('.contact-form') && !updateSubmitState(form)) {
+      event.preventDefault();
+    }
+  }, true);
+  document.addEventListener('astro:page-load', syncContactForm);
+  window.addEventListener('pageshow', syncContactForm);
+  syncContactForm();
 </script>

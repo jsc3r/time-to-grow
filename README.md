@@ -2,7 +2,7 @@
 
 **Copyright © 2026 jsc3r. All rights reserved.** The source code is available for public viewing. You need prior permission to run your own deployment, redistribute the code, or publish modifications, except where applicable law or GitHub’s terms already allow it. Third-party components are governed by their own licenses.
 
-An Astro site for a midwifery practice, with visual editing in TinaCMS and form submission through FormPost. The same form appears on the homepage and at `/contact/`. It starts in preview mode with sample content and a `noindex` directive. The featured still life is AI-generated.
+An Astro site for a midwifery practice, with visual editing in TinaCMS and form submission through FormPost. The same form appears on the homepage and at `/contact/`. It starts in preview mode with sample content and a `noindex` directive. The default homepage illustrations are AI-generated.
 
 ## Run locally
 
@@ -15,14 +15,15 @@ npm run dev
 
 - The homepage is at `http://localhost:4321/`.
 - TinaCMS is at `http://localhost:4321/admin/`. Select **Enter Edit Mode** to open the homepage in the visual editor. Click highlighted content to edit its field. Use **Site logo and favicon** and **Hero image** to select or upload images, and set **Hero image alt text** for the selected photo. Local uploads go to `public/media/`, and saving the document updates `src/content/homepage/home.json`.
-- Edit the shared form labels under **Home page → Contact text**.
+- Edit the shared form labels under **Home page → Contact text** and the footer labels under **Home page → Footer link text**. Use the site links in the visual preview to switch pages.
+- Edit **Legal notice** and **Privacy notice** under **Legal pages** in TinaCMS. The documents are stored in `src/content/legal/`.
 - In local development, the form posts to `/contact-preview/` and displays a test confirmation. This endpoint discards submissions.
 - The form looks up German postal codes through the site's `/api/postal-code` route. The route sends the postal code to [Zippopotam.us](https://docs.zippopotam.us/docs/getting-started/), which uses [GeoNames](https://www.geonames.org/export/zip/) data. It requires no API key.
 - Run `npm run build:local` to build from local content. Run `npm start` to preview the built site. For editing, use `npm run dev` and open the local TinaCMS admin, which requires no TinaCloud account.
 
 ## Publish
 
-1. Replace the sample content and images in TinaCMS. Add the practice’s details to `src/pages/legal-notice.astro` and complete the draft in `src/pages/privacy.astro` with the actual providers, retention periods, contact details, and legal basis for receiving health data such as the due date.
+1. Replace the sample content and images in TinaCMS. In **Legal pages**, fill in the practice’s details, actual providers, retention periods and legal basis for receiving health data such as the due date. Remove any template sections that do not apply.
 2. Connect your GitHub repository to TinaCloud. Enable the production branch and give the midwife access. The Tina editor saves content changes as commits. The build generates the files in `tina/__generated__` and `public/admin`.
 3. Connect the repository to Cloudflare Workers Builds. Set `DEPLOY_ADAPTER=cloudflare`, `PUBLIC_TINA_CLIENT_ID`, and `GITHUB_BRANCH` if needed. Store `TINA_TOKEN` as a build secret. Use `npm run build` as the build command and `npm run deploy` as the deploy command. Set up the website domain as a Worker custom domain. If the website and email share a domain, keep the existing mail DNS records.
 4. In FormPost, create a form for the website’s domain and the practice’s inbox. Review the data processing agreement and privacy information. The site uses FormPost’s default confirmation page. Set the form URL as `FORMPOST_URL` in the Cloudflare build environment.

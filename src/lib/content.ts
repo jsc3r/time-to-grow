@@ -17,6 +17,19 @@ export async function getHome() {
 
 export type HomeContent = Awaited<ReturnType<typeof getHome>>['data']['homepage'];
 
+export type LegalPageName = 'legal-notice' | 'privacy';
+
+export async function getLegalPage(name: LegalPageName) {
+  const document = await client.queries.legalPage({ relativePath: `${name}.md` });
+  const result = await requestWithMetadata(document, { priority: 'primary' });
+  if (!result.data.legalPage) {
+    throw new Error(`TinaCMS returned no legal page data for ${name}.md.`);
+  }
+  return result;
+}
+
+export type LegalContent = Awaited<ReturnType<typeof getLegalPage>>['data']['legalPage'];
+
 export const sectionLabels = (content: HomeContent) => ({
   services: content.servicesLabel?.trim() || 'Services',
   about: content.aboutLabel?.trim() || 'About me',

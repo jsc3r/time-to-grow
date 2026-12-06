@@ -1,0 +1,20 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Site from '../layouts/Site.astro';
+import { getHome, getLegalPage, type LegalPageName } from '../lib/content';
+import { legalWrapper } from '../lib/islands';
+import LegalContent from './LegalContent.astro';
+
+interface Props {
+  name: LegalPageName;
+}
+
+const { name } = Astro.props;
+const [{ data: { homepage } }, { data: { legalPage } }] = await Promise.all([getHome(), getLegalPage(name)]);
+---
+
+<Site title={`${legalPage.title} · Time to Grow`} description={legalPage.description?.trim() || legalPage.title} content={homepage}>
+  <TinaIsland name={name} wrapper={legalWrapper} primary>
+    <LegalContent content={legalPage} />
+  </TinaIsland>
+</Site>

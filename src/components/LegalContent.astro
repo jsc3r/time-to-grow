@@ -1,0 +1,18 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { LegalContent } from '../lib/content';
+
+interface Props {
+  content: LegalContent;
+}
+
+const { content } = Astro.props;
+---
+
+<main id="content" class="page-width legal" tabindex="-1">
+  <h1 data-tina-field={tinaField(content, 'title')}>{content.title}</h1>
+  <div data-tina-field={tinaField(content, 'body')}>
+    <TinaMarkdown content={content.body} />
+  </div>
+</main>

@@ -30,7 +30,7 @@ const footerLinks = content.footerLinks;
           <a href="/" aria-current={currentPage === 'home' ? 'page' : undefined}>Home</a>
           <a href="/#services" data-nav-section="services">{labels.services}</a>
           <a href="/#about" data-nav-section="about">{labels.about}</a>
-          <a href="/contact/" data-nav-section="contact" aria-current={currentPage === 'contact' ? 'page' : undefined} data-tina-field={tinaField(content, 'contactLabel')}>{labels.contact}</a>
+          <a href="/contact/" data-nav-section="contact" aria-current={currentPage === 'contact' ? 'page' : undefined}>{labels.contact}</a>
         </div>
       </nav>
     </site-navigation>
@@ -44,10 +44,10 @@ const footerLinks = content.footerLinks;
       <span>Time to Grow</span>
     </a>
     <nav aria-label="Legal information">
-      <a href="/legal-notice/" aria-current={Astro.url.pathname === '/legal-notice/' ? 'page' : undefined} data-tina-field={footerLinks ? tinaField(footerLinks, 'legalNotice') : tinaField(content, 'footerLinks')}>
+      <a href="/legal-notice/" aria-current={Astro.url.pathname === '/legal-notice/' ? 'page' : undefined}>
         {footerLinks?.legalNotice?.trim() || 'Legal notice'}
       </a>
-      <a href="/privacy/" aria-current={Astro.url.pathname === '/privacy/' ? 'page' : undefined} data-tina-field={footerLinks ? tinaField(footerLinks, 'privacy') : tinaField(content, 'footerLinks')}>
+      <a href="/privacy/" aria-current={Astro.url.pathname === '/privacy/' ? 'page' : undefined}>
         {footerLinks?.privacy?.trim() || 'Privacy'}
       </a>
     </nav>

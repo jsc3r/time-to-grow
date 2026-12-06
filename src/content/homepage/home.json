@@ -1,6 +1,6 @@
 {
-  "name": "First name Last name",
-  "region": "[Town and surrounding area]",
+  "name": "Gabriela Green",
+  "region": "Greenwich and area",
   "title": "By your side, for you and your baby.",
   "introduction": "Personal support through pregnancy and the early days with your baby.",
   "servicesLabel": "Services",
@@ -26,6 +26,7 @@
     "houseNumberLabel": "House number",
     "postalCodeLabel": "Postal code",
     "cityLabel": "City or town",
+    "cityPlaceholder": "Enter your postal code first",
     "dueDateLabel": "Estimated due date",
     "messageLabel": "Your message",
     "alternativeContactLabel": "Prefer to reach me directly?",
@@ -33,8 +34,7 @@
     "phoneLinkLabel": "Call me",
     "whatsAppLinkLabel": "Message me on WhatsApp",
     "submitLabel": "Send message",
-    "privacyAcceptanceLabel": "I have read and accept the privacy notice.",
-    "privacyHint": "See the [privacy notice] for details on how your information is handled."
+    "privacyAcceptanceLabel": "I have read and accept the [privacy notice]."
   },
   "footerLinks": {
     "legalNotice": "Legal notice",

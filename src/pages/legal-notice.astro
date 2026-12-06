@@ -1,17 +1,5 @@
 ---
-import Site from '../layouts/Site.astro';
-import { getHome } from '../lib/content';
-
-const { data: { homepage } } = await getHome();
+import LegalPage from '../components/LegalPage.astro';
 ---
 
-<Site title="Legal notice · Time to Grow" description="Legal notice for the midwifery website" content={homepage}>
-  <main id="content" class="page-width legal" tabindex="-1">
-    <h1>Legal notice</h1>
-    <p>These details will be added before launch.</p>
-    <h2>Provider and contact details</h2>
-    <p>[Full name, address for service, phone number, and email address]</p>
-    <h2>Professional and regulatory information</h2>
-    <p>[Professional title, country that awarded it, relevant regulator, and references to the applicable professional regulations]</p>
-  </main>
-</Site>
+<LegalPage name="legal-notice" />
