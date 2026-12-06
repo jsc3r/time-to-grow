@@ -11,8 +11,8 @@ const { content } = Astro.props;
 ---
 
 <main id="content" class="page-width legal" tabindex="-1">
-  <h1 data-tina-field={tinaField(content, 'title')}>{content.title}</h1>
-  <div data-tina-field={tinaField(content, 'body')}>
+  <h1 data-enter data-tina-field={tinaField(content, 'title')}>{content.title}</h1>
+  <div data-enter-group data-tina-field={tinaField(content, 'body')}>
     <TinaMarkdown content={content.body} />
   </div>
 </main>

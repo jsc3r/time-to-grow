@@ -27,13 +27,13 @@ const [, privacyStart, privacyLink, privacyEnd] = privacyLabel.match(/^(.*?)\[([
 
 <section id="contact" class:list={['contact', 'page-width', { 'contact-page': standalone }]} aria-labelledby="contact-title">
   <div class="contact-inner">
-    <div>
+    <div data-enter-group>
       <p class="intro" data-tina-field={tinaField(content, 'contactLabel')}>{sectionLabels(content).contact}</p>
       <Heading id="contact-title" data-tina-field={tinaField(content, 'contactTitle')}>{content.contactTitle?.trim() || 'Get in touch'}</Heading>
       <p data-tina-field={textField('description')}>{text?.description?.trim() || 'Send me a message using the form below. I’ll get back to you by email.'}</p>
     </div>
     <form class="contact-form" action={formAction} method="post" aria-labelledby="contact-title">
-      <fieldset disabled={!formAction}>
+      <fieldset disabled={!formAction} data-enter-group>
         <div class="form-field">
           <label for="contact-name"><span data-tina-field={textField('nameLabel')}>{text?.nameLabel?.trim() || 'Your name'}</span> <span class="required-mark" aria-hidden="true">*</span></label>
           <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="contact-name-error" />
@@ -100,12 +100,12 @@ const [, privacyStart, privacyLink, privacyEnd] = privacyLabel.match(/^(.*?)\[([
           <button class="button" type="submit" disabled>{text?.submitLabel?.trim() || 'Send message'} <span aria-hidden="true">↗</span></button>
         </div>
       </fieldset>
-      {formPreview && <p class="form-status">Test mode · Submissions produce a local confirmation only.</p>}
-      {!formAction && <p class="form-status">Preview · The contact form is disabled.</p>}
+      {formPreview && <p class="form-status" data-enter>Test mode · Submissions produce a local confirmation only.</p>}
+      {!formAction && <p class="form-status" data-enter>Preview · The contact form is disabled.</p>}
     </form>
     <div class="contact-alternatives">
-      <p id="contact-alternatives-title" data-tina-field={textField('alternativeContactLabel')}>{text?.alternativeContactLabel?.trim() || 'Prefer to reach me directly?'}</p>
-      <ul class="contact-links" role="list" aria-labelledby="contact-alternatives-title">
+      <p id="contact-alternatives-title" data-enter data-tina-field={textField('alternativeContactLabel')}>{text?.alternativeContactLabel?.trim() || 'Prefer to reach me directly?'}</p>
+      <ul class="contact-links" role="list" aria-labelledby="contact-alternatives-title" data-enter-group>
         <li>
           <a href={`mailto:${encodeURIComponent(email).replace('%40', '@')}`} data-tina-field={textField('emailLinkLabel')}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -61,7 +61,6 @@ section[id] { scroll-margin-top: 26px; }
 .hero-illustration { border-radius: 48% 48% 38% 30% / 44% 45% 24% 26%; }
 .hero-illustration img { object-fit: contain; object-position: center; padding: 4%; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 3.15rem; padding: .75rem 1.18rem; background: var(--primary); color: var(--button-text); border: 1px solid var(--primary); border-radius: 999px; text-decoration: none; font: 600 .875rem/1.25 'Inter Variable', system-ui, sans-serif; cursor: pointer; }
-.button:hover { text-decoration: underline; }
 
 .services { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.7rem); border-top: 1px solid var(--border); }
 .service-list { list-style: none; margin: 1.9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -108,6 +107,39 @@ section[id] { scroll-margin-top: 26px; }
 .legal h2 { font-size: 1.7rem; margin: 1.75rem 0 .6rem; }
 .legal p, .legal ul, .legal ol { max-width: 65ch; margin-bottom: .6rem; }
 .legal li { margin-block: .4rem; color: var(--muted-text); line-height: 1.65; }
+
+@media (hover: hover) {
+  .brand:hover, .header-nav a:hover, .button:not(:disabled):hover { text-decoration: underline; }
+  .button:not(:disabled):hover, .nav-toggle:hover { box-shadow: 0 .45rem 1rem #0002; }
+  .service-list li:hover, .contact-links a:hover { box-shadow: 0 .45rem 1.1rem #0001; }
+  .service-list li:hover { border-color: var(--control-border); }
+  .contact-links a:hover { background: var(--background); }
+  .form-field :is(input, select, textarea):enabled:hover { border-color: var(--primary); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-entrance="waiting"] { opacity: 0; }
+  [data-entrance="visible"] {
+    animation: page-entrance 360ms ease-out var(--entrance-delay, 0ms) backwards;
+  }
+  [data-entrance]:focus-within { opacity: 1 !important; transform: none !important; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button, .contact-links a, .nav-toggle, .service-list li {
+    transition: translate 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+  }
+  .button:not(:disabled):hover, .contact-links a:hover, .nav-toggle:hover, .service-list li:hover { translate: 0 -3px; }
+  .button:not(:disabled):active, .contact-links a:active, .nav-toggle:active { translate: 0 0; }
+  .hero-image img, .about-illustration img { transition: scale 400ms ease-out; }
+  .hero-image:hover img, .about-illustration:hover img { scale: 1.035; }
+  .form-field :is(input, select, textarea) { transition: border-color 160ms ease-out; }
+}
+
+@keyframes page-entrance {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
 
 @media (max-width: 850px) {
   .page-width { width: calc(100% - 48px); }

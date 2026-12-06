@@ -20,7 +20,7 @@ const favicon = logoSource(content.logo);
 ---
 
 <!doctype html>
-<html lang="en" transition:name="root" transition:animate={fade({ duration: '280ms' })}>
+<html lang="en" transition:name="root" transition:animate={fade({ duration: '160ms' })}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,6 +38,8 @@ const favicon = logoSource(content.logo);
       </SiteBody>
     </slot>
     <script>
+      import '../scripts/page-entrance';
+
       const headerSize = new ResizeObserver(([entry]) => {
         document.documentElement.style.setProperty('--site-header-height', `${entry.target.getBoundingClientRect().height}px`);
       });

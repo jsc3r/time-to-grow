@@ -25,13 +25,13 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : '';
     {!siteLive && <p class="preview-note">Preview with sample content</p>}
 
     <section class="hero page-width" aria-labelledby="hero-title">
-      <div class="hero-copy">
+      <div class="hero-copy" data-enter-group>
         <p class="intro" data-tina-field={tinaField(content, 'region')}>Midwife serving {content.region}</p>
         <h1 id="hero-title" data-tina-field={tinaField(content, 'title')}>{content.title}</h1>
         <p class="hero-description" data-tina-field={tinaField(content, 'introduction')}>{content.introduction}</p>
         <a class="button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
       </div>
-      <div class:list={['hero-image', { 'hero-illustration': !heroImage }]}>
+      <div class:list={['hero-image', { 'hero-illustration': !heroImage }]} data-enter>
         <img
           src={heroImage || '/illustrations/pregnancy.webp'}
           alt={heroAlt}
@@ -45,10 +45,10 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : '';
 
     <section id="services" class="services page-width" aria-labelledby="services-title">
       {labels.services !== servicesTitle && (
-        <p class="intro" data-tina-field={tinaField(content, 'servicesLabel')}>{labels.services}</p>
+        <p class="intro" data-enter data-tina-field={tinaField(content, 'servicesLabel')}>{labels.services}</p>
       )}
-      <h2 id="services-title" data-tina-field={tinaField(content, 'servicesTitle')}>{servicesTitle}</h2>
-      <ul class="service-list" role="list" data-tina-field={tinaField(content, 'services')}>
+      <h2 id="services-title" data-enter data-tina-field={tinaField(content, 'servicesTitle')}>{servicesTitle}</h2>
+      <ul class="service-list" role="list" data-enter-group data-tina-field={tinaField(content, 'services')}>
         {(content.services ?? []).map((item) => item && (
           <li>
             <h3 data-tina-field={tinaField(item, 'title')}>{item.title}</h3>
@@ -59,12 +59,12 @@ const heroAlt = heroImage ? content.heroImageAlt?.trim() ?? '' : '';
     </section>
 
     <section id="about" class="about page-width" aria-labelledby="about-title">
-      <div class="about-content">
+      <div class="about-content" data-enter-group>
         <p class="intro" data-tina-field={tinaField(content, 'aboutLabel')}>{labels.about}</p>
         <h2 id="about-title" data-tina-field={tinaField(content, 'aboutTitle')}>{content.aboutTitle?.trim() || content.name}</h2>
         <p class="about-copy" data-tina-field={tinaField(content, 'about')}>{content.about}</p>
       </div>
-      <div class="about-illustration">
+      <div class="about-illustration" data-enter>
         <img src="/illustrations/early-days.webp" alt="" width="840" height="840" loading="lazy" decoding="async" />
       </div>
     </section>
